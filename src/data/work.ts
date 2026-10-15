@@ -77,7 +77,7 @@ export const work: Work[] = [
     url: 'https://primestyle.com/',
     status: 'live',
     rebuilt: true,
-    year: '2024 — present',
+    year: '2026 — present',
     summary:
       'Leading the end-to-end redevelopment of a production Shopify storefront for a US diamond and engagement-ring brand trading since 2001 — theme architecture, custom development and performance, with international stakeholders.',
     highlights: [
@@ -95,7 +95,7 @@ export const work: Work[] = [
     url: 'https://www.chamundaconstructions.in/',
     status: 'live',
     rebuilt: true,
-    year: '2024 — present',
+    year: '2026 — present',
     summary:
       'Designed, built and deployed a high-performance Next.js site for a Mumbai civil contracting firm specialising in building finishing work — built for lead generation, SEO visibility and brand credibility with builders.',
     highlights: [
@@ -116,7 +116,7 @@ export const work: Work[] = [
     summary:
       'The site for the company I founded: products, services, case studies and a long-form blog, built on Next.js with one connected structured-data graph tying the company, its founder, its products and its work together.',
     highlights: [
-      '60+ long-form articles on Shopify merchandising, platform changes and building software, each with its own share image, plus an RSS feed and an llms.txt map for AI answer engines.',
+      '85+ long-form articles on Shopify merchandising, platform changes and building software, each with its own share image, plus an RSS feed and an llms.txt map for AI answer engines.',
       'SellRank product page with a chaptered walkthrough video, a screen-by-screen tour, version history and a five-part tutorial series.',
       'JSON-LD for Organization, Person, SoftwareApplication, VideoObject and BlogPosting, linked by stable IDs.',
       'Deployed to Vercel on every push, with Core Web Vitals tracked in production.',

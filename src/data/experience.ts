@@ -28,7 +28,7 @@ export const experience: Role[] = [
   {
     company: 'LeelaRam Technologies',
     role: 'Founder & Software Engineer',
-    dates: 'Jan 2024 — Present',
+    dates: 'Jan 2026 — Present',
     location: 'Mumbai, India',
     current: true,
     points: [
@@ -38,7 +38,7 @@ export const experience: Role[] = [
       'Own the full lifecycle from requirements and solution architecture through deployment, analytics implementation and post-launch support.',
       'Deliver Shopify storefronts, headless commerce applications, Next.js platforms, ERP integrations, payment gateways and business automation workflows.',
       'Work directly with domestic and international stakeholders, including the PrimeStyle redevelopment in the US and the Chamunda Constructions site in Mumbai.',
-      'Built and run leelaramtechnologies.com, with product pages, case studies and 60+ articles on Shopify and merchandising; a mobile app, the company’s second product, is in development.',
+      'Built and run leelaramtechnologies.com, with product pages, case studies and 85+ articles on Shopify and merchandising; a mobile app, the company’s second product, is in development.',
     ],
     stack: ['Next.js', 'Shopify', 'Remix', 'Shopify Admin API', 'Web Pixels', 'Prisma', 'PostgreSQL', 'Node.js', 'Vercel'],
   },
