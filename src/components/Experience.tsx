@@ -3,14 +3,18 @@ import Reveal from './ui/Reveal';
 import Tag from './ui/Tag';
 import { experience } from '@/data/experience';
 import { BriefcaseIcon, CheckCircle } from './ui/Icons';
+import RoleDeck from './fx/RoleDeck';
 
 export default function Experience() {
   return (
     <Section
       id="experience"
       title="Experience"
-      intro="Owning production systems end to end: architecture and delivery through instrumentation, release and support."
+      intro="Swipe through the cards, or read the details below. Owning production systems end to end: architecture and delivery through instrumentation, release and support."
     >
+      <Reveal>
+        <RoleDeck />
+      </Reveal>
       <div className="mx-auto max-w-4xl space-y-7">
         {experience.map((role, i) => (
           <Reveal key={role.company} delay={i * 0.05}>

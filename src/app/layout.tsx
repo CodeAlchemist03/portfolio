@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Noto_Sans_Devanagari, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
+import { JetBrains_Mono, Noto_Sans_Devanagari, Noto_Sans_Gujarati, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import StructuredData from '@/components/StructuredData';
+import Cursor from '@/components/fx/Cursor';
 import { company, site } from '@/data/site';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -20,6 +21,13 @@ const outfit = Outfit({
 const devanagari = Noto_Sans_Devanagari({
   variable: '--font-devanagari',
   subsets: ['devanagari'],
+  weight: ['800'],
+  display: 'swap',
+});
+
+const gujarati = Noto_Sans_Gujarati({
+  variable: '--font-gujarati',
+  subsets: ['gujarati'],
   weight: ['800'],
   display: 'swap',
 });
@@ -105,7 +113,7 @@ export default function RootLayout({
     // tokens (declared at :root) can resolve them.
     <html
       lang="en"
-      className={`${jakarta.variable} ${outfit.variable} ${devanagari.variable} ${jetbrainsMono.variable}`}
+      className={`${jakarta.variable} ${outfit.variable} ${devanagari.variable} ${gujarati.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         {/* Without JS the IntersectionObserver never fires, so keep every
@@ -116,6 +124,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         <StructuredData />
+        <Cursor />
         {children}
       </body>
     </html>

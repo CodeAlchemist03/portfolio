@@ -47,10 +47,10 @@ export function Monogram({ size = 'md' }: { size?: 'sm' | 'md' }) {
 export function TopBar() {
   const clock = useMumbaiClock();
   const socials = [
-    { href: site.socials.github, label: 'GitHub', Icon: GitHubIcon },
-    { href: site.socials.linkedin, label: 'LinkedIn', Icon: LinkedInIcon },
-    { href: site.socials.youtube, label: 'YouTube', Icon: YouTubeIcon },
-    { href: `mailto:${site.email}`, label: 'Email', Icon: MailIcon },
+    { href: site.socials.github, label: 'GitHub', Icon: GitHubIcon, hover: 'hover:text-black' },
+    { href: site.socials.linkedin, label: 'LinkedIn', Icon: LinkedInIcon, hover: 'hover:text-blue-600' },
+    { href: site.socials.youtube, label: 'YouTube', Icon: YouTubeIcon, hover: 'hover:text-red-600' },
+    { href: `mailto:${site.email}`, label: 'Email', Icon: MailIcon, hover: 'hover:text-violet-600' },
   ];
 
   return (
@@ -77,14 +77,14 @@ export function TopBar() {
 
       <div className="flex items-center gap-2.5">
         <ul className="hidden items-center gap-1 rounded-xl border-2 border-black bg-white px-2 py-1.5 shadow-[3px_3px_0_0_#111] md:flex">
-          {socials.map(({ href, label, Icon }) => (
+          {socials.map(({ href, label, Icon, hover }) => (
             <li key={label}>
               <a
                 href={href}
                 target={href.startsWith('mailto') ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="grid h-8 w-8 place-items-center rounded-lg text-gray-800 transition-colors hover:bg-amber-100 hover:text-black"
+                className={`pop grid h-8 w-8 place-items-center rounded-lg text-gray-700 hover:bg-amber-50 ${hover}`}
               >
                 <Icon />
               </a>
@@ -126,17 +126,31 @@ export default function Nav() {
   const [active, setActive] = useState<string>('');
 
   useEffect(() => {
+    // The lit link is the last section whose top has passed 40% of the screen.
     const ids = navLinks.map((l) => l.href.slice(1));
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    if (!('IntersectionObserver' in window) || els.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.4;
+      let current = '';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      // Past the last listed section (Research, Education, Contact): clear it.
+      const contact = document.getElementById('contact');
+      if (contact && contact.getBoundingClientRect().top <= line) current = '';
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (

@@ -90,7 +90,7 @@ export default function Contact() {
                   target={href.startsWith('mailto') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className={`grid h-12 w-12 place-items-center rounded-xl border-2 border-black/15 bg-white transition-colors hover:border-black ${cls}`}
+                  className={`pop grid h-12 w-12 place-items-center rounded-xl border-2 border-black/15 bg-white hover:border-black hover:shadow-[3px_3px_0_0_#111] ${cls}`}
                 >
                   <Icon className="h-5 w-5" />
                 </a>
