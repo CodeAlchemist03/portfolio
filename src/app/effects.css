@@ -128,6 +128,21 @@
   background: linear-gradient(45deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
   animation: shine 4s ease-in-out infinite;
 }
+/* Gold contact chip on the ID cards. */
+.emv-chip {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 34px;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background:
+    linear-gradient(90deg, transparent 47%, rgba(120, 72, 10, 0.55) 47% 53%, transparent 53%),
+    linear-gradient(0deg, transparent 31%, rgba(120, 72, 10, 0.55) 31% 36%, transparent 36% 64%, rgba(120, 72, 10, 0.55) 64% 69%, transparent 69%),
+    linear-gradient(135deg, #fde68a 0%, #d97706 45%, #fbbf24 70%, #b45309 100%);
+  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
 @keyframes shine {
   0%, 100% { transform: translate(-30px, -30px) rotate(45deg); }
   50% { transform: translate(30px, 30px) rotate(45deg); }
