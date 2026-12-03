@@ -11,6 +11,8 @@ export type Work = {
   summary: string;
   highlights: string[];
   stack: string[];
+  /** Deeper pages about this project on leelaramtechnologies.com. */
+  more?: { label: string; href: string }[];
 };
 
 /* Every figure here matches the verified résumé (workspace resume/AUDIT.md,
@@ -33,6 +35,10 @@ export const work: Work[] = [
       'Abuse protection through per-install, per-network and global rate limits and Play Integrity; 22 REST endpoints, 452 passing server tests and an evaluation harness for prompt and model changes.',
     ],
     stack: ['React Native', 'Expo', 'TypeScript', 'Node.js (Hono)', 'Gemini API', 'Claude API', 'Zod', 'Zustand'],
+    more: [
+      { label: 'Upfront product page', href: 'https://www.leelaramtechnologies.com/upfront' },
+      { label: 'Free career tools', href: 'https://www.leelaramtechnologies.com/upfront/tools' },
+    ],
   },
   {
     slug: 'sellrank',
@@ -51,6 +57,10 @@ export const work: Work[] = [
       'The reorder planner is verified exhaustively across 78,240 cases, plus an audit that runs against a live store.',
     ],
     stack: ['Remix', 'TypeScript', 'Shopify Admin GraphQL API', 'Web Pixels', 'Polaris', 'Prisma', 'PostgreSQL', 'Docker'],
+    more: [
+      { label: 'SellRank product page', href: 'https://www.leelaramtechnologies.com/products/sellrank' },
+      { label: 'Setup guide', href: 'https://www.leelaramtechnologies.com/guides/sellrank' },
+    ],
   },
   {
     slug: 'lucira',
@@ -88,6 +98,7 @@ export const work: Work[] = [
       'GA4 analytics and third-party integrations.',
     ],
     stack: ['Shopify', 'Liquid', 'JavaScript', 'GA4 / GTM', 'Core Web Vitals'],
+    more: [{ label: 'PrimeStyle case study', href: 'https://www.leelaramtechnologies.com/work/primestyle' }],
   },
   {
     slug: 'chamunda',
@@ -106,6 +117,7 @@ export const work: Work[] = [
       'Hosted on Vercel with a daily rebuild.',
     ],
     stack: ['React', 'Vite', 'Tailwind CSS', 'SEO', 'Vercel'],
+    more: [{ label: 'Chamunda case study', href: 'https://www.leelaramtechnologies.com/work/chamunda-constructions' }],
   },
   {
     slug: 'leelaram',
@@ -122,6 +134,11 @@ export const work: Work[] = [
       'JWT auth with roles and Google sign-in, and a leads, support and hiring dashboard on Prisma + PostgreSQL, with Upfront push campaigns and 4 scheduled Vercel jobs.',
     ],
     stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Tailwind CSS', 'JSON-LD', 'Vercel'],
+    more: [
+      { label: 'All client work', href: 'https://www.leelaramtechnologies.com/work' },
+      { label: 'Free tools', href: 'https://www.leelaramtechnologies.com/tools' },
+      { label: 'Blog', href: 'https://www.leelaramtechnologies.com/blog' },
+    ],
   },
 ];
 

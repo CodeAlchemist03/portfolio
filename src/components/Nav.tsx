@@ -78,7 +78,7 @@ export function TopBar() {
               <a
                 href={href}
                 target={href.startsWith('mailto') ? undefined : '_blank'}
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 aria-label={label}
                 className={`pop grid h-8 w-8 place-items-center rounded-lg text-gray-700 hover:bg-amber-50 ${hover}`}
               >

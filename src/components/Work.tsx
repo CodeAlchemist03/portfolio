@@ -89,9 +89,26 @@ export default function Work() {
                     )}
                     <span className={`font-bold ${status.cls}`}>
                       {status.label}
-                      {p.url && <span className="font-semibold text-gray-400"> · {p.year}</span>}
+                      {p.url && <span className="font-semibold text-gray-500"> · {p.year}</span>}
                     </span>
                   </div>
+                  {p.more && (
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {p.more.map((m) => (
+                        <li key={m.href}>
+                          <a
+                            href={m.href}
+                            target="_blank"
+                            rel="noopener"
+                            className="inline-flex items-center gap-1 rounded-lg border-2 border-black bg-amber-50 px-2.5 py-1 text-[12px] font-extrabold text-black shadow-[2px_2px_0_0_#111] transition-transform hover:-translate-y-0.5"
+                          >
+                            {m.label}
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {p.stack.map((s) => (
                       <Tag key={s}>{s}</Tag>

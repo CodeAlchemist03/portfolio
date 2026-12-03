@@ -88,7 +88,7 @@ export default function Contact() {
                   key={label}
                   href={href}
                   target={href.startsWith('mailto') ? undefined : '_blank'}
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   aria-label={label}
                   className={`pop grid h-12 w-12 place-items-center rounded-xl border-2 border-black/15 bg-white hover:border-black hover:shadow-[3px_3px_0_0_#111] ${cls}`}
                 >
@@ -128,7 +128,7 @@ export default function Contact() {
                       }`}
                     >
                       <span className="block text-[14px] font-extrabold text-black">{t.title}</span>
-                      <span className="block text-[12px] text-gray-500">{t.note}</span>
+                      <span className="block text-[12px] text-gray-600">{t.note}</span>
                     </button>
                   );
                 })}

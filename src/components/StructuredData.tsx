@@ -84,6 +84,7 @@ export default function StructuredData() {
         site.socials.youtube,
         research.ieeeUrl,
         `${company.url}/about`,
+        company.authorPage,
         // The founder node on the company site, so both describe one person.
         `${company.url}/#founder`,
       ],

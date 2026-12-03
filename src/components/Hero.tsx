@@ -4,7 +4,7 @@ import Ribbon from './fx/Ribbon';
 import { company, metrics, site } from '@/data/site';
 import { SparkIcon } from './ui/Icons';
 
-const METRIC_COLOURS = ['text-amber-500', 'text-violet-600', 'text-blue-600', 'text-emerald-600'];
+const METRIC_COLOURS = ['text-amber-600', 'text-violet-600', 'text-blue-600', 'text-emerald-600'];
 
 export default function Hero() {
   return (

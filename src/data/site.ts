@@ -31,6 +31,8 @@ export const company = {
   schemaId: 'https://www.leelaramtechnologies.com/#organization',
   linkedin: 'https://www.linkedin.com/company/leelaram-technologies/',
   blog: 'https://www.leelaramtechnologies.com/blog',
+  /** Sumit's author page on the company blog: every article he wrote. */
+  authorPage: 'https://www.leelaramtechnologies.com/authors/sumit-chavda',
   slogan: 'Software that grows with your business',
   product: {
     name: 'SellRank',

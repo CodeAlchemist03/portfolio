@@ -55,13 +55,13 @@ export default function Writing() {
       <Reveal>
         <div className="mt-12 flex justify-center">
           <a
-            href={company.blog}
+            href={company.authorPage}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener author"
             className="btn bg-black px-5 py-3 text-[14px] text-white shadow-[4px_4px_0_0_#7c3aed]"
           >
             <BookIcon />
-            All articles on the {company.name} blog
+            All my articles on the {company.name} blog
           </a>
         </div>
       </Reveal>

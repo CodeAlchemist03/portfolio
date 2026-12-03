@@ -64,7 +64,6 @@ export default function RoleDeck() {
               data-cursor
               role={top ? 'button' : undefined}
               tabIndex={top ? 0 : -1}
-              aria-label={top ? `${role.role} at ${role.company}. Show the next role.` : undefined}
               onKeyDown={top ? (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), next()) : undefined}
             >
               <div className="flex items-start justify-between">
@@ -76,6 +75,7 @@ export default function RoleDeck() {
                 </div>
                 <span className="hologram" aria-hidden />
               </div>
+              {top && <span className="sr-only">Press to show the next role.</span>}
               <div className="flex items-center justify-between gap-3">
                 <span className="emv-chip" aria-hidden />
                 <div className="text-right">
@@ -112,8 +112,12 @@ export default function RoleDeck() {
             aria-label={`Show ${r.company}`}
             aria-selected={order[0] === i}
             role="tab"
-            className={`h-2.5 rounded-full border-2 border-black transition-all ${order[0] === i ? 'w-7 bg-amber-400' : 'w-2.5 bg-white'}`}
-          />
+            className="grid h-6 min-w-6 place-items-center"
+          >
+            <span
+              className={`block h-2.5 rounded-full border-2 border-black transition-all ${order[0] === i ? 'w-7 bg-amber-400' : 'w-2.5 bg-white'}`}
+            />
+          </button>
         ))}
       </div>
       <p className="mt-3 text-[12px] font-semibold text-gray-500">Swipe or tap the card to flip through roles</p>
