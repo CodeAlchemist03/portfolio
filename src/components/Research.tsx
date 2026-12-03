@@ -2,7 +2,7 @@ import Section from './ui/Section';
 import Reveal from './ui/Reveal';
 import Tag from './ui/Tag';
 import { research } from '@/data/work';
-import { AwardIcon, CheckCircle } from './ui/Icons';
+import { ArrowUpRight, AwardIcon, CheckCircle } from './ui/Icons';
 
 export default function Research() {
   return (
@@ -30,10 +30,21 @@ export default function Research() {
                 <Tag key={s}>{s}</Tag>
               ))}
             </ul>
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-emerald-700">
-              <CheckCircle />
-              {research.status}
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-emerald-700">
+                <CheckCircle />
+                {research.status}
+              </span>
+              <a
+                href={research.ieeeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn bg-blue-600 px-3.5 py-2 text-[13px] text-white"
+              >
+                View on IEEE Xplore
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </article>
       </Reveal>

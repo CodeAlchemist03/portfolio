@@ -82,6 +82,7 @@ export default function StructuredData() {
         site.socials.github,
         site.socials.linkedin,
         site.socials.youtube,
+        research.ieeeUrl,
         `${company.url}/about`,
         // The founder node on the company site, so both describe one person.
         `${company.url}/#founder`,
@@ -130,6 +131,8 @@ export default function StructuredData() {
       author: { '@id': PERSON },
       about: 'SAR-to-optical image translation with generative adversarial networks',
       publisher: { '@type': 'Organization', name: 'IEEE' },
+      isPartOf: { '@type': 'PublicationEvent', name: 'IEEE IGARSS 2025', location: 'Brisbane, Australia' },
+      sameAs: [research.ieeeUrl],
       datePublished: '2025',
       description: research.summary,
     },

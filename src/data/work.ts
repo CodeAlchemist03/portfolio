@@ -129,6 +129,8 @@ export const research = {
   title: 'Transforming Synthetic Aperture Radar Satellite Images to Optical Images Using Generative Adversarial Networks',
   venue: 'IEEE IGARSS 2025 — Brisbane, Australia',
   status: 'Presented & published on IEEE Xplore',
+  /** Sumit's author page on IEEE Xplore, listing the published paper. */
+  ieeeUrl: 'https://ieeexplore.ieee.org/author/320915377624799',
   summary:
     'Trained a GAN that turns radar (SAR) imagery into optical satellite imagery, improving the interpretability of weather-independent SAR data. Co-authored, presented and published at the IEEE Geoscience and Remote Sensing Symposium 2025.',
   stack: ['Python', 'PyTorch', 'TensorFlow', 'GANs', 'OpenCV'],

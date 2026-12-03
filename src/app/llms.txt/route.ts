@@ -27,7 +27,7 @@ export function GET() {
     '',
     '## Education and research',
     `- ${education.degree}, ${education.school} (${education.dates}), ${education.grade}.`,
-    `- ${research.title}. ${research.venue}. ${research.status}.`,
+    `- ${research.title}. ${research.venue}. ${research.status}: [IEEE Xplore author page](${research.ieeeUrl}).`,
     '',
     '## Writing',
     ...writing.map((a) => `- [${a.title}](${a.url}): ${a.summary}`),

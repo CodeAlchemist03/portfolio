@@ -40,7 +40,7 @@ export function GET() {
     '',
     '## Research',
     '',
-    `${research.title}. ${research.venue}. ${research.status}.`,
+    `${research.title}. ${research.venue}. ${research.status}. IEEE Xplore: ${research.ieeeUrl}`,
     research.summary,
     '',
   );
