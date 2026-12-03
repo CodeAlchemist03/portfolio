@@ -8,6 +8,7 @@ export type Role = {
   stack: string[];
 };
 
+/* Matches the verified résumé (workspace resume/content.mjs, 30 Nov 2026). */
 export const experience: Role[] = [
   {
     company: 'Lucira Jewelry',
@@ -16,49 +17,49 @@ export const experience: Role[] = [
     location: 'Mumbai, India',
     current: true,
     points: [
-      'Sole engineer on the headless replatform: Next.js + Shopify Storefront API + MongoDB, at ~500K monthly sessions.',
-      'Built and maintain 50+ GA4/GTM dataLayer events across search, PDP, cart, checkout, payments, accounts and scheme funnels; configured Google Ads conversion tracking and order-level UTM pass-through so revenue attributes to campaign.',
-      'Modeled and joined source tables in BigQuery and exposed the payload via a Python REST API driving WebEngage notification triggers; built page-level Looker Studio dashboards.',
-      'Rebuilt the Ornaverse ERP integration twice through breaking upstream changes to request schema, headers and attributes, and fixed a defect where customers lacking an ERP record failed silently at payment.',
-      'Shipped and measured CRO changes — PDP and checkout social proof, above-the-fold offer placement, a paginated review redesign, rage-click fixes on customize and promo controls.',
-      'Built a ring-size estimation tool measuring against a reference card or coin, accuracy-validated across device screens, plus faceted PLP filtering and a self-serve return journey.',
+      'Core engineer on the move from a Liquid Shopify theme to a headless storefront on Next.js (App Router), the Shopify Storefront API and a Fastify + MongoDB backend, serving ~500K monthly sessions; work spans architecture, releases, analytics instrumentation and production support across a 70-route storefront.',
+      'Shipped Vault of Dreams, a 9+1-month jewellery savings plan, end to end: Razorpay recurring payments, ERP enrolment, instalment tracking and receipts. Rebuilt the ERP integration twice through breaking upstream schema changes.',
+      'Built a metaobject-driven system for live gold, silver and platinum rate pages across 200+ Indian cities, with hourly ISR, per-metal sitemaps and a rate calculator on one shared rate-update path; legacy URLs were preserved to keep rankings.',
+      'Cut Largest Contentful Paint by 55% (28.0s → 12.7s); shipped and measured conversion changes such as social proof, above-the-fold offers, paginated reviews and rage-click fixes.',
+      'Designed and maintain 45+ GA4/GTM dataLayer events; modelled BigQuery tables behind a Python REST API that triggers WebEngage notifications, and set up Google Ads conversion tracking with order-level UTM attribution.',
+      'Built MongoDB-backed admin dashboards that let marketing and operations update rates, offers and city content without engineering, and contributed to the in-store POS (Next.js).',
     ],
-    stack: ['Next.js', 'MongoDB', 'Shopify APIs', 'Razorpay', 'BigQuery', 'GA4', 'GTM', 'WebEngage', 'GCP'],
+    stack: ['Next.js', 'Fastify', 'MongoDB', 'Shopify APIs', 'Razorpay', 'BigQuery', 'GA4', 'GTM', 'GCP'],
   },
   {
     company: 'LeelaRam Technologies',
     role: 'Founder & Software Engineer',
     dates: 'Jan 2026 — Present',
-    location: 'Mumbai, India',
+    location: 'Mumbai, India (remote)',
     current: true,
     points: [
-      'Founded and run a product-led software company building Shopify apps, websites, mobile apps and custom software for growing businesses; designed, deployed and maintain 5+ production web and commerce platforms across jewelry, retail and construction.',
-      'Built SellRank, a Shopify app that ranks collections by real sales, views and stock, and launched it on the Shopify App Store in October 2026.',
-      'Rebuilt the collection-ordering engine first proven on Lucira’s live collections as a multi-tenant embedded app, with a first-party web pixel, scheduled re-sorts, version history and sort-health monitoring, verified by 78,240+ automated sorting cases.',
-      'Own the full lifecycle from requirements and solution architecture through deployment, analytics implementation and post-launch support.',
-      'Deliver Shopify storefronts, headless commerce applications, Next.js platforms, ERP integrations, payment gateways and business automation workflows.',
-      'Work directly with domestic and international stakeholders, including the PrimeStyle redevelopment in the US and the Chamunda Constructions site in Mumbai.',
-      'Built Upfront, an AI resume and career app for Android (React Native, Expo, a Hono AI server on Render), and launched it on Google Play in India in November 2026.',
-      'Built and run leelaramtechnologies.com: product pages, case studies, 45+ free tools and 125+ articles on Shopify, careers and building software.',
+      'Independent software company: I design, build, ship and run its products and client projects myself.',
+      'Upfront, an AI resume and career app: built solo and taken from closed testing to production on Google Play in 3 weeks, with 68 screens in English and Hindi, a provider-agnostic AI layer, a Truth check against invented achievements, 22 REST endpoints and 452 passing server tests.',
+      'SellRank, a multi-tenant Shopify app that ranks collections by 19 measures: passed Shopify App Store review and published in October 2026 with Shopify-billed plans, a database-leased scheduler and a reorder planner verified across 78,240 cases.',
+      'Built the company platform on Next.js 15: 46 in-browser tools, 125+ articles, JWT auth with roles and Google sign-in, and a leads, support and hiring dashboard on Prisma + PostgreSQL with 4 scheduled jobs.',
+      'Client work: led the redevelopment of PrimeStyle’s live Shopify store (US) and built the Chamunda Constructions site (114 indexable pages, React + Vite).',
     ],
-    stack: ['Next.js', 'Shopify', 'Remix', 'Shopify Admin API', 'Web Pixels', 'React Native', 'Expo', 'Prisma', 'PostgreSQL', 'Node.js', 'Vercel'],
+    stack: ['React Native', 'Expo', 'Hono', 'Remix', 'Next.js', 'Shopify Admin API', 'Prisma', 'PostgreSQL', 'Gemini', 'Claude', 'Vercel'],
   },
   {
     company: 'Blazetrail Fintech Solutions',
     role: 'Software Development Engineer Intern',
     dates: 'Feb 2025 — Apr 2025',
     location: 'Mumbai, India',
-    points: [
-      'Developed a virtual trading platform supporting simulated trade execution, portfolio management and transaction workflows.',
-      'Integrated backend APIs, authentication systems and market-data workflows to improve platform reliability and maintainability.',
-      'Implemented trade lifecycle handling, portfolio updates and error-recovery mechanisms.',
-    ],
-    stack: ['React.js', 'REST APIs', 'Postman', 'Git', 'Agile'],
+    points: ['Designed, built and tested application features and APIs with the engineering team.'],
+    stack: ['React.js', 'REST APIs', 'Postman', 'Git'],
+  },
+  {
+    company: 'All World Gayatri Pariwar',
+    role: 'Web Developer Intern',
+    dates: 'May 2024 — Jul 2024',
+    points: ['Built the interface for an audiobook app: browsing, search, adding, recording and playback.'],
+    stack: ['React', 'JavaScript'],
   },
 ];
 
 export const education = {
-  school: 'K J Somaiya Institute of Technology',
+  school: 'K J Somaiya Institute of Technology, Mumbai',
   degree: 'B.Tech, Computer Engineering (AI & Machine Learning)',
   dates: '2021 — 2025',
   grade: 'CGPI 9.6 / 10',
@@ -70,5 +71,4 @@ export const certifications = [
   'EC-Council Ethical Hacking Essentials',
   'Google Analytics',
   'Power BI',
-  'Advanced Microsoft Excel',
 ];

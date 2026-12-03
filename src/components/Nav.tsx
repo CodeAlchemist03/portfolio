@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { navLinks, site } from '@/data/site';
 import { ChevronRight, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, YouTubeIcon } from './ui/Icons';
+import Logo from './ui/Logo';
 
 /* Live Mumbai time for the clock tile. Renders nothing until mounted so the
    server and client markup match. */
@@ -31,14 +32,9 @@ function useMumbaiClock() {
 }
 
 export function Monogram({ size = 'md' }: { size?: 'sm' | 'md' }) {
-  const box = size === 'sm' ? 'h-9 w-9 text-sm' : 'h-11 w-11 text-base';
   return (
-    <span
-      className={`tile ${box} relative bg-white font-display font-black tracking-tighter text-black`}
-      aria-hidden
-    >
-      SC
-      <span className="absolute right-1.5 bottom-1 left-1.5 h-[3px] rounded-full bg-amber-400" />
+    <span className="logo-hover inline-block" aria-hidden>
+      <Logo className={size === 'sm' ? 'h-9 w-9' : 'h-12 w-12'} />
     </span>
   );
 }
@@ -160,8 +156,8 @@ export default function Nav() {
     >
       <div className="flex items-center gap-1 rounded-full border-2 border-black bg-zinc-900/95 p-1.5 shadow-[4px_4px_0_0_#111] backdrop-blur sm:gap-2 sm:p-2">
         <a href="#top" aria-label="Back to top" className="hidden sm:block">
-          <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-white/80 bg-white font-display text-[13px] font-black tracking-tighter text-black">
-            SC
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-white">
+            <Logo className="h-7 w-7" blink={false} />
           </span>
         </a>
         <ul className="flex items-center">

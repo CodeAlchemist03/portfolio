@@ -39,13 +39,14 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const title = `${site.name} — Software Engineer, Founder of ${company.name}`;
+/* Under 60 characters so search results show it whole. */
+const title = `${site.name} | Full-Stack Engineer & Founder, ${company.name.split(' ')[0]}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: `%s — ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: site.metaDescription,
   applicationName: site.name,
@@ -55,19 +56,18 @@ export const metadata: Metadata = {
   category: 'technology',
   keywords: [
     'Sumit Chavda',
-    'LeelaRam Technologies',
+    'Sumit Chavda software engineer',
     'LeelaRam Technologies founder',
-    'SellRank',
-    'Shopify App Developer',
+    'Upfront AI resume app',
+    'SellRank Shopify app',
+    'Full-Stack Engineer Mumbai',
+    'React Native developer',
+    'Next.js developer',
+    'Node.js developer',
+    'Shopify app developer',
+    'Headless commerce developer',
+    'LLM integration',
     'Software Engineer Mumbai',
-    'Headless Commerce Developer',
-    'Next.js Developer',
-    'Shopify Storefront API',
-    'Shopify Headless',
-    'Analytics Engineering',
-    'GA4 GTM',
-    'MongoDB',
-    'React Developer India',
   ],
   alternates: { canonical: '/' },
   openGraph: {

@@ -1,26 +1,24 @@
+/* Only what the repos or the work show (from the verified résumé). */
 export const skillGroups = [
-  {
-    title: 'Languages',
-    items: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL', 'Liquid', 'C++'],
-  },
+  { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'C++', 'Liquid'] },
   {
     title: 'Frontend',
-    items: ['Next.js (App Router, SSR/ISR)', 'React', 'React Native (Expo)', 'Tailwind CSS', 'Core Web Vitals'],
+    items: ['React', 'Next.js (App Router, SSR/ISR)', 'Remix', 'Redux', 'Zustand', 'Tailwind CSS', 'Shopify Polaris', 'Core Web Vitals'],
   },
+  { title: 'Mobile', items: ['React Native', 'Expo (Expo Router)', 'Google Play releases'] },
   {
-    title: 'Backend & Data',
-    items: ['Node.js', 'Next.js API Routes', 'MongoDB', 'PostgreSQL + Prisma', 'REST APIs', 'Webhooks', 'Auth flows', 'BigQuery'],
+    title: 'Backend',
+    items: ['Node.js', 'Fastify', 'Hono', 'REST & GraphQL APIs', 'Webhooks', 'JWT auth', 'Rate limiting', 'Scheduled jobs'],
+  },
+  { title: 'Databases & Data', items: ['PostgreSQL', 'Prisma', 'MongoDB', 'BigQuery'] },
+  {
+    title: 'AI & LLMs',
+    items: ['Gemini API', 'Claude API', 'Prompt design', 'Model fallback & hedging', 'Prompt caching', 'LLM evaluation', 'GANs'],
   },
   {
     title: 'Commerce',
-    items: ['Shopify app development (Remix, Polaris)', 'Shopify Storefront API', 'Shopify Admin API', 'Web Pixels', 'Headless architecture', 'Metaobjects / Metafields', 'Razorpay', 'Ornaverse ERP'],
+    items: ['Shopify Admin GraphQL & Storefront APIs', 'Web Pixels', 'App Bridge', 'Metaobjects', 'Shopify Billing', 'Headless commerce', 'Razorpay'],
   },
-  {
-    title: 'Analytics & Growth',
-    items: ['GA4', 'GTM', 'Google Ads conversion tracking', 'WebEngage', 'dataLayer design', 'Looker Studio', 'Experimentation'],
-  },
-  {
-    title: 'Cloud & Tooling',
-    items: ['GCP (Cloud Functions, BigQuery)', 'AWS', 'Vercel', 'Shopify CLI', 'Git / GitHub', 'Postman', 'Zoho CRM'],
-  },
+  { title: 'Cloud & DevOps', items: ['Vercel', 'Render', 'Docker', 'GCP (BigQuery, Cloud Functions)', 'AWS', 'Neon', 'Git / GitHub'] },
+  { title: 'Analytics', items: ['GA4', 'Google Tag Manager', 'Google Ads conversions', 'WebEngage', 'Looker Studio'] },
 ] as const;

@@ -27,7 +27,7 @@ export default function Hero() {
         </div>
 
         <p className="pointer-events-auto mx-auto mt-5 max-w-2xl text-[15px] font-semibold text-gray-800 md:text-base">
-          Headless commerce, Shopify apps &amp; analytics engineering · building{' '}
+          {site.headline} · building{' '}
           <a
             href={company.product.appStoreUrl}
             target="_blank"

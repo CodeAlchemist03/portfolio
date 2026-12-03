@@ -1,81 +1,156 @@
-import { education } from '@/data/experience';
+import { certifications, education } from '@/data/experience';
 import { company, site } from '@/data/site';
-import { work } from '@/data/work';
+import { research, work } from '@/data/work';
 
 /**
- * Person schema for rich results. Keeping it in one place means the knowledge
- * graph stays in sync with the data files the page itself renders from.
+ * One connected JSON-LD @graph, the same pattern as leelaramtechnologies.com:
+ * WebSite → ProfilePage → Person, plus the two products and the paper. The
+ * company node reuses the @id the company site declares for itself, so search
+ * engines join the two sites into one entity.
  */
 export default function StructuredData() {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': `${site.url}/#person`,
-    name: site.name,
-    url: site.url,
-    email: `mailto:${site.email}`,
-    telephone: site.phone,
-    image: `${site.url}/opengraph-image`,
-    jobTitle: site.role,
-    description: site.metaDescription,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Mumbai',
-      addressRegion: 'Maharashtra',
-      addressCountry: 'IN',
+  const PERSON = `${site.url}/#person`;
+  const WEBSITE = `${site.url}/#website`;
+  const ORG = company.schemaId;
+
+  const graph = [
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE,
+      url: site.url,
+      name: site.name,
+      description: site.metaDescription,
+      inLanguage: 'en-IN',
+      publisher: { '@id': PERSON },
     },
-    // The company's @id is the one leelaramtechnologies.com declares for its
-    // own Organization node, so both sites describe the same entity.
-    worksFor: [
-      {
-        '@type': 'Organization',
-        '@id': company.schemaId,
-        name: company.name,
-        url: company.url,
-        slogan: company.slogan,
-        sameAs: [company.linkedin],
-      },
-      {
-        '@type': 'Organization',
-        name: 'Lucira Jewelry',
-        url: 'https://www.lucirajewelry.com/',
-      },
-    ],
-    alumniOf: {
-      '@type': 'CollegeOrUniversity',
-      name: education.school,
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site.url}/#profile`,
+      url: site.url,
+      name: `${site.name}: ${site.role}`,
+      isPartOf: { '@id': WEBSITE },
+      mainEntity: { '@id': PERSON },
+      about: { '@id': PERSON },
+      dateModified: '2026-12-03',
+      inLanguage: 'en-IN',
     },
-    knowsAbout: [
-      'Headless Commerce',
-      'Shopify App Development',
-      'Collection Merchandising',
-      'Next.js',
-      'Remix',
-      'Shopify Storefront API',
-      'Shopify Admin API',
-      'MongoDB',
-      'ERP Integration',
-      'Analytics Engineering',
-      'Core Web Vitals',
-      'Generative Adversarial Networks',
-    ],
-    sameAs: [site.socials.github, site.socials.linkedin, site.socials.youtube],
-    // Projects with a public URL, so search engines can associate them.
-    subjectOf: work
-      .filter((w) => w.url)
+    {
+      '@type': 'Person',
+      '@id': PERSON,
+      name: site.name,
+      givenName: 'Sumit',
+      familyName: 'Chavda',
+      alternateName: 'सुमित चावडा',
+      url: site.url,
+      email: `mailto:${site.email}`,
+      image: `${site.url}/opengraph-image`,
+      jobTitle: 'Full-Stack Software Engineer',
+      description: site.intro,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mumbai',
+        addressRegion: 'Maharashtra',
+        addressCountry: 'IN',
+      },
+      worksFor: [
+        { '@id': ORG },
+        { '@type': 'Organization', name: 'Lucira Jewelry', url: 'https://www.lucirajewelry.com/' },
+      ],
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: education.school,
+        address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
+      },
+      hasCredential: certifications.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
+      knowsAbout: [
+        'Full-stack development',
+        'TypeScript',
+        'React',
+        'Next.js',
+        'React Native',
+        'Node.js',
+        'Shopify app development',
+        'Headless commerce',
+        'PostgreSQL',
+        'MongoDB',
+        'LLM integration',
+        'Analytics engineering',
+        'Core Web Vitals',
+        'Generative adversarial networks',
+      ],
+      sameAs: [
+        site.socials.github,
+        site.socials.linkedin,
+        site.socials.youtube,
+        `${company.url}/about`,
+        // The founder node on the company site, so both describe one person.
+        `${company.url}/#founder`,
+      ],
+    },
+    {
+      '@type': 'Organization',
+      '@id': ORG,
+      name: company.name,
+      url: company.url,
+      slogan: company.slogan,
+      founder: { '@id': PERSON },
+      sameAs: [company.linkedin],
+    },
+    {
+      '@type': 'MobileApplication',
+      '@id': `${site.url}/#upfront`,
+      name: 'Upfront: AI Resume & Career',
+      url: company.app.url,
+      installUrl: company.app.playUrl,
+      sameAs: [company.app.playUrl],
+      operatingSystem: 'Android',
+      applicationCategory: 'BusinessApplication',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      author: { '@id': PERSON },
+      publisher: { '@id': ORG },
+      description: work.find((w) => w.slug === 'upfront')?.summary,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${site.url}/#sellrank`,
+      name: 'SellRank',
+      url: company.product.url,
+      installUrl: company.product.appStoreUrl,
+      sameAs: [company.product.appStoreUrl],
+      operatingSystem: 'Web (Shopify admin)',
+      applicationCategory: 'BusinessApplication',
+      author: { '@id': PERSON },
+      publisher: { '@id': ORG },
+      description: work.find((w) => w.slug === 'sellrank')?.summary,
+    },
+    {
+      '@type': 'ScholarlyArticle',
+      '@id': `${site.url}/#igarss-2025`,
+      headline: research.title,
+      author: { '@id': PERSON },
+      about: 'SAR-to-optical image translation with generative adversarial networks',
+      publisher: { '@type': 'Organization', name: 'IEEE' },
+      datePublished: '2025',
+      description: research.summary,
+    },
+    // Client and employer projects with public URLs.
+    ...work
+      .filter((w) => w.url && !['upfront', 'sellrank'].includes(w.slug))
       .map((w) => ({
         '@type': 'CreativeWork',
         name: w.name,
         url: w.url,
         description: w.summary,
+        creator: { '@id': PERSON },
       })),
-  };
+  ];
 
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
   return (
     <script
       type="application/ld+json"
       // Content is authored by us, not user input.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: json }}
     />
   );
 }

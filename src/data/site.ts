@@ -1,11 +1,12 @@
 export const site = {
   name: 'Sumit Chavda',
   role: 'Software Engineer & Founder',
-  tagline: 'Headless commerce, Shopify apps & analytics engineering',
+  headline: 'Full-stack engineer who ships to production',
+  tagline: 'TypeScript, React, Next.js, Node.js and AI products',
   url: 'https://sumitchavda.vercel.app',
   /* Kept under ~160 chars so search results don't truncate it. */
   metaDescription:
-    'Software engineer in Mumbai and founder of LeelaRam Technologies, maker of the SellRank Shopify app and the Upfront resume app. Headless commerce on Next.js.',
+    'Sumit Chavda, full-stack software engineer in Mumbai and founder of LeelaRam Technologies. Builder of Upfront (Google Play) and SellRank (Shopify App Store).',
   location: 'Mumbai, India',
   email: 'sumitchavda3003@gmail.com',
   phone: '+91 98922 60330',
@@ -17,7 +18,7 @@ export const site = {
     youtube: 'https://youtube.com/@sumitchavda-w3h',
   },
   intro:
-    'I own a production headless commerce platform end to end — architecture, ERP and payment integrations, internal tooling, data pipelines and conversion experimentation — on Next.js, MongoDB and the Shopify APIs. I also founded LeelaRam Technologies, where I build SellRank, a Shopify app that ranks collections by what actually sells, and Upfront, an AI resume and career app on Google Play. Published GAN research at IEEE IGARSS 2025.',
+    'I build production software end to end. At Lucira Jewelry I work on a headless Next.js + Shopify commerce platform serving ~500K monthly sessions, from payments and ERP integrations to analytics pipelines and performance. On my own I designed, built and shipped two live products: Upfront, an AI resume app on Google Play, and SellRank, a multi-tenant app on the Shopify App Store. B.Tech in Computer Engineering (AI & ML), CGPI 9.6; IEEE IGARSS 2025 author.',
 } as const;
 
 /* The company I founded, and its first product. The structured data points at
@@ -47,9 +48,9 @@ export const company = {
 
 export const metrics = [
   { value: '500K', label: 'Monthly sessions served', note: 'Lucira Jewelry, across India' },
-  { value: '150+', label: 'Production features shipped', note: 'Integrations, dashboards, migrations' },
-  { value: '55%', label: 'LCP reduction', note: '28.0s → 12.7s on storefront' },
-  { value: '50+', label: 'Analytics events designed', note: 'GA4 / GTM / Ads / WebEngage' },
+  { value: '2', label: 'Products shipped solo', note: 'Upfront on Google Play, SellRank on Shopify' },
+  { value: '452', label: 'Server tests passing', note: 'Upfront API, plus 78,240 SellRank cases' },
+  { value: '55%', label: 'LCP reduction', note: '28.0s → 12.7s on the storefront' },
 ] as const;
 
 /* Floating dock links (short labels so the pill fits on phones). */
