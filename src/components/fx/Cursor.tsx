@@ -42,6 +42,8 @@ export default function Cursor() {
     const onDown = () => ring.current?.classList.add('is-down');
     const onUp = () => ring.current?.classList.remove('is-down');
 
+    // Animate only while the ring or glow is still catching up; the loop
+    // stops when the mouse is still, so an idle page does no work.
     const tick = () => {
       rx += (x - rx) * 0.2;
       ry += (y - ry) * 0.2;
@@ -50,9 +52,13 @@ export default function Cursor() {
       if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       if (glow.current) glow.current.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      raf = requestAnimationFrame(tick);
+      const settled = Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(x - gx) + Math.abs(y - gy) < 0.5;
+      raf = settled ? 0 : requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener('pointermove', wake, { passive: true });
 
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
@@ -60,6 +66,7 @@ export default function Cursor() {
     window.addEventListener('pointerup', onUp);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', wake);
       document.documentElement.classList.remove('has-cursor');
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('pointerleave', onLeave);
