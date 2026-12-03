@@ -20,7 +20,7 @@ export function GET() {
     `- [SellRank](${company.product.appStoreUrl}): a Shopify app that ranks collection pages by what actually sells; live on the Shopify App Store since October 2026. Product page: ${company.product.url}`,
     '',
     '## Work',
-    ...work.map((w) => `- ${w.url ? `[${w.name}](${w.url})` : w.name} (${w.kind}, ${w.year}): ${w.summary}${w.more ? ` More: ${w.more.map((m) => `[${m.label}](${m.href})`).join(', ')}.` : ''}`),
+    ...work.map((w) => `- [${w.name}](${site.url}/work/${w.slug}) (${w.kind}, ${w.year}): ${w.summary}${w.url ? ` Live: ${w.url}.` : ''}${w.more ? ` More: ${w.more.map((m) => `[${m.label}](${m.href})`).join(', ')}.` : ''}`),
     '',
     '## Experience',
     ...experience.map((r) => `- ${r.role}, ${r.company} (${r.dates})`),

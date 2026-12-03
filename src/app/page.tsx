@@ -1,4 +1,5 @@
 import Nav from '@/components/Nav';
+import StructuredData from '@/components/StructuredData';
 import Hero from '@/components/Hero';
 import Intro from '@/components/Intro';
 import Work from '@/components/Work';
@@ -12,6 +13,7 @@ import Contact from '@/components/Contact';
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <Hero />
       <main>
         <Intro />

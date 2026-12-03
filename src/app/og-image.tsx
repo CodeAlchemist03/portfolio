@@ -12,7 +12,28 @@ export const ogContentType = 'image/png';
  * Shared social card in the site's paper-and-ink style, used by both
  * opengraph-image and twitter-image so the two never drift apart.
  */
-export async function renderOgImage() {
+type OgOptions = {
+  /** Big heading; defaults to the name. */
+  title?: string;
+  /** First line under the heading. */
+  line1?: string;
+  /** Second, amber line under the heading. */
+  line2?: string;
+  /** Chips along the bottom: [text, background, shadow]. */
+  chips?: [string, string, string][];
+};
+
+export async function renderOgImage(opts: OgOptions = {}) {
+  const title = opts.title ?? 'SUMIT CHAVDA';
+  const line1 = opts.line1 ?? site.headline;
+  const line2 = opts.line2 ?? 'Founder, LeelaRam Technologies';
+  const chips = opts.chips ?? [
+    ['Upfront · Google Play', '#FEF3C7', '#7C3AED'],
+    ['SellRank · Shopify App Store', '#FFFFFF', '#F59E0B'],
+    ['IEEE IGARSS 2025', '#DBEAFE', '#111'],
+  ];
+  // Long project names get a smaller heading so they stay on one or two lines.
+  const titleSize = title.length > 22 ? 92 : title.length > 14 ? 112 : 136;
   const [black, bold] = await Promise.all([font('Outfit-Black.ttf'), font('Outfit-Bold.ttf')]);
   const chip = (text: string, bg: string, shadow: string) => (
     <div
@@ -70,21 +91,19 @@ export async function renderOgImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 136, fontWeight: 900, color: '#000', letterSpacing: -5, lineHeight: 1 }}>
-            SUMIT CHAVDA
+          <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 900, color: '#000', letterSpacing: -4, lineHeight: 1 }}>
+            {title}
           </div>
           <div style={{ display: 'flex', fontSize: 40, fontWeight: 700, color: '#374151', marginTop: 22 }}>
-            {site.headline}
+            {line1}
           </div>
           <div style={{ display: 'flex', fontSize: 32, fontWeight: 700, color: '#B45309', marginTop: 10 }}>
-            Founder, LeelaRam Technologies
+            {line2}
           </div>
         </div>
 
         <div style={{ display: 'flex', gap: 22 }}>
-          {chip('Upfront · Google Play', '#FEF3C7', '#7C3AED')}
-          {chip('SellRank · Shopify App Store', '#FFFFFF', '#F59E0B')}
-          {chip('IEEE IGARSS 2025', '#DBEAFE', '#111')}
+          {chips.map(([t, bg, sh]) => chip(t, bg, sh))}
         </div>
       </div>
     ),

@@ -2,7 +2,7 @@ import Section from './ui/Section';
 import Reveal from './ui/Reveal';
 import Tag from './ui/Tag';
 import { work, type Work as WorkItem } from '@/data/work';
-import { ArrowUpRight, CheckCircle } from './ui/Icons';
+import { ArrowUpRight, CheckCircle, ChevronRight } from './ui/Icons';
 
 const STATUS: Record<WorkItem['status'], { label: string; cls: string }> = {
   live: { label: 'Live', cls: 'text-emerald-700' },
@@ -41,7 +41,9 @@ export default function Work() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="font-display text-xl leading-tight font-black tracking-tight text-black md:text-[1.4rem]">
-                        {p.name}
+                        <a href={`/work/${p.slug}`} className="hover:underline">
+                          {p.name}
+                        </a>
                       </h3>
                       {p.rebuilt && (
                         <span className="rounded-md border border-black/15 bg-gray-100 px-2 py-0.5 text-[11px] font-bold text-gray-700">
@@ -92,6 +94,13 @@ export default function Work() {
                       {p.url && <span className="font-semibold text-gray-500"> · {p.year}</span>}
                     </span>
                   </div>
+                  <a
+                    href={`/work/${p.slug}`}
+                    className="mt-3 inline-flex items-center gap-1 text-[13px] font-extrabold text-black hover:underline"
+                  >
+                    Full project page
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </a>
                   {p.more && (
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {p.more.map((m) => (

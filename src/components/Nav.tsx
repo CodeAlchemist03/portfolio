@@ -52,7 +52,7 @@ export function TopBar() {
   return (
     <div className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 pt-6 md:px-8">
       <div className="flex items-center gap-4 md:gap-8">
-        <a href="#top" className="flex items-center gap-2.5" aria-label="Sumit Chavda, back to top">
+        <a href="/" className="flex items-center gap-2.5" aria-label="Sumit Chavda, home">
           <Monogram />
           <span className="hidden leading-tight sm:block">
             <span className="block font-display text-[15px] font-black tracking-tight text-black">
@@ -123,7 +123,7 @@ export default function Nav() {
 
   useEffect(() => {
     // The lit link is the last section whose top has passed 40% of the screen.
-    const ids = navLinks.map((l) => l.href.slice(1));
+    const ids = navLinks.map((l) => l.href.split('#')[1]);
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -155,14 +155,14 @@ export default function Nav() {
       className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 md:bottom-5"
     >
       <div className="flex items-center gap-1 rounded-full border-2 border-black bg-zinc-900/95 p-1.5 shadow-[4px_4px_0_0_#111] backdrop-blur sm:gap-2 sm:p-2">
-        <a href="#top" aria-label="Back to top" className="hidden sm:block">
+        <a href="/" aria-label="Home" className="hidden sm:block">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-white">
             <Logo className="h-7 w-7" blink={false} />
           </span>
         </a>
         <ul className="flex items-center">
           {navLinks.map((l) => {
-            const on = active === l.href.slice(1);
+            const on = active === l.href.split('#')[1];
             return (
               <li key={l.href}>
                 <a
@@ -178,7 +178,7 @@ export default function Nav() {
           })}
         </ul>
         <a
-          href="#contact"
+          href="/#contact"
           className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-2 text-[12px] font-extrabold text-black transition-colors hover:bg-amber-300 sm:px-4 sm:text-[13px]"
         >
           Contact

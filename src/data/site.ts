@@ -57,11 +57,11 @@ export const metrics = [
 
 /* Floating dock links (short labels so the pill fits on phones). */
 export const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'Work' },
-  { href: '#experience', label: 'Exp' },
-  { href: '#stack', label: 'Skills' },
-  { href: '#writing', label: 'Writing' },
+  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Exp' },
+  { href: '/#stack', label: 'Skills' },
+  { href: '/#writing', label: 'Writing' },
 ] as const;
 
 /* Words that run along the curved ribbon in the hero. */

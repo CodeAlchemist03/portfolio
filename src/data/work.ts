@@ -11,6 +11,10 @@ export type Work = {
   summary: string;
   highlights: string[];
   stack: string[];
+  /** Title of the project's own page; " | Sumit Chavda" is added, so keep it under ~45. */
+  pageTitle: string;
+  /** Search snippet for the project's own page (keep it under ~155 characters). */
+  metaDescription: string;
   /** Deeper pages about this project on leelaramtechnologies.com. */
   more?: { label: string; href: string }[];
 };
@@ -20,6 +24,9 @@ export type Work = {
 export const work: Work[] = [
   {
     slug: 'upfront',
+    pageTitle: 'Upfront: AI Resume & Career App for Android',
+    metaDescription:
+      'Upfront, an AI resume and career app for Android built solo by Sumit Chavda: 68 screens, English and Hindi, live on Google Play since November 2026.',
     name: 'Upfront: AI Resume & Career',
     kind: 'Android app · LeelaRam Technologies',
     url: 'https://play.google.com/store/apps/details?id=com.smartysumit.upfront',
@@ -42,6 +49,9 @@ export const work: Work[] = [
   },
   {
     slug: 'sellrank',
+    pageTitle: 'SellRank: Shopify App for Collection Sorting',
+    metaDescription:
+      'SellRank, a Shopify app built by Sumit Chavda that ranks collections by 19 sales measures. Passed Shopify App Store review in October 2026.',
     name: 'SellRank',
     kind: 'Shopify app · LeelaRam Technologies',
     url: 'https://apps.shopify.com/sellrank-collection-sort',
@@ -64,6 +74,9 @@ export const work: Work[] = [
   },
   {
     slug: 'lucira',
+    pageTitle: 'Lucira Jewelry: Headless Shopify Commerce',
+    metaDescription:
+      'How Sumit Chavda helped move Lucira Jewelry to a headless Next.js + Shopify storefront serving ~500K monthly sessions, with payments, SEO and analytics.',
     name: 'Lucira Jewelry',
     kind: 'Headless commerce platform',
     url: 'https://www.lucirajewelry.com/',
@@ -83,6 +96,9 @@ export const work: Work[] = [
   },
   {
     slug: 'primestyle',
+    pageTitle: 'PrimeStyle: Shopify Store Redevelopment',
+    metaDescription:
+      'PrimeStyle: Sumit Chavda led the redevelopment of a live US jewellery Shopify store, from theme architecture to customisation flows and GA4 analytics.',
     name: 'PrimeStyle',
     kind: 'US jewellery storefront · LeelaRam client',
     url: 'https://primestyle.com/',
@@ -102,6 +118,9 @@ export const work: Work[] = [
   },
   {
     slug: 'chamunda',
+    pageTitle: 'Chamunda Constructions: Lead-Gen Website',
+    metaDescription:
+      'Chamunda Constructions: a React + Vite lead-generation site with 114 indexable pages, local SEO and Google Ads conversion tracking, built by Sumit Chavda.',
     name: 'Chamunda Constructions',
     kind: 'Lead-generation site · LeelaRam client',
     url: 'https://www.chamundaconstructions.in/',
@@ -121,6 +140,9 @@ export const work: Work[] = [
   },
   {
     slug: 'leelaram',
+    pageTitle: 'LeelaRam Technologies Platform on Next.js',
+    metaDescription:
+      'The LeelaRam Technologies platform built by Sumit Chavda on Next.js 15: 46 free tools, 125+ articles, auth, a dashboard and the product pages.',
     name: 'LeelaRam Technologies',
     kind: 'Company platform',
     url: 'https://www.leelaramtechnologies.com/',
