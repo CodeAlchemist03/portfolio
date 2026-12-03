@@ -35,6 +35,25 @@ export const work: Work[] = [
     stack: ['Remix', 'TypeScript', 'Shopify Admin GraphQL API', 'Web Pixels', 'Polaris', 'Prisma', 'PostgreSQL'],
   },
   {
+    slug: 'upfront',
+    name: 'Upfront: AI Resume & Career',
+    kind: 'Android app · LeelaRam Technologies',
+    url: 'https://play.google.com/store/apps/details?id=com.smartysumit.upfront',
+    status: 'live',
+    year: '2026 — present',
+    summary:
+      'An Android app that writes an honest, one-page, ATS-safe resume from the user’s own words, then helps with the rest of the job search: whether to apply, application tracking, letters, interview practice, offer and scam checks and salary maths. Live on Google Play in India since 24 November 2026, and free to download.',
+    highlights: [
+      'Local-first by design: no account, resumes stay on the phone, AI is opt-in, and every tool keeps working without it.',
+      'Honest by construction: the AI may not invent numbers, employers or dates; [add number] placeholders and a Truth check trace every bullet back to the user’s own words, with named checks instead of a fake ATS score.',
+      'One HTML renderer for both preview and PDF, with a page-fit loop that keeps a resume on one page; 8 templates, Word export, and Hindi or bilingual resumes.',
+      '48 career features, including interview prep with spoken practice, group-discussion prep, cover and HR letters, an offer check, CTC maths, a notice-period planner, a campus placement kit and government and abroad packs.',
+      'A stateless Hono AI proxy on Render with a Gemini model chain, a free-tier quota keeper and a visible queue; contact details are masked before any text reaches the AI.',
+      'Shipped with Expo and EAS: a closed test, then production in India, with over-the-air updates published from Expo’s cloud.',
+    ],
+    stack: ['React Native', 'Expo', 'TypeScript', 'Hono', 'Gemini API', 'Zustand', 'EAS'],
+  },
+  {
     slug: 'lucira',
     name: 'Lucira Jewelry',
     kind: 'Headless commerce platform',
@@ -114,9 +133,11 @@ export const work: Work[] = [
     status: 'live',
     year: '2026 — present',
     summary:
-      'The site for the company I founded: products, services, case studies and a long-form blog, built on Next.js with one connected structured-data graph tying the company, its founder, its products and its work together.',
+      'The site for the company I founded: products, services, case studies, 45+ free online tools and a long-form blog, built on Next.js with one connected structured-data graph tying the company, its founder, its products and its work together.',
     highlights: [
-      '85+ long-form articles on Shopify merchandising, platform changes and building software, each with its own share image, plus an RSS feed and an llms.txt map for AI answer engines.',
+      '125+ long-form articles on Shopify, careers and building software, published on a schedule (each post goes live on its own date), with share images, an RSS feed and an llms.txt map for AI answer engines.',
+      '45+ free tools for small businesses and job seekers: GST invoice, quotation and salary-slip generators, UPI QR codes, PDF tools, salary and tax calculators, and a Shopify collection checker.',
+      'Product pages for SellRank and Upfront, a team dashboard with lead tracking and Upfront push campaigns, and client accounts with Google sign-in.',
       'SellRank product page with a chaptered walkthrough video, a screen-by-screen tour, version history and a five-part tutorial series.',
       'JSON-LD for Organization, Person, SoftwareApplication, VideoObject and BlogPosting, linked by stable IDs.',
       'Deployed to Vercel on every push, with Core Web Vitals tracked in production.',

@@ -3,27 +3,23 @@ import Reveal from './Reveal';
 
 type Props = {
   id: string;
-  eyebrow: string;
   title: string;
   intro?: string;
   children: ReactNode;
 };
 
-export default function Section({ id, eyebrow, title, intro, children }: Props) {
+/* Section with a huge centred display title, a short intro and a hairline
+   divider above it. */
+export default function Section({ id, title, intro, children }: Props) {
   return (
-    <section id={id} className="border-t border-ink-800 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <section id={id} className="relative py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mb-16 h-px w-full bg-black/10 md:mb-20" />
         <Reveal>
-          <div className="mb-14 max-w-3xl md:mb-20">
-            <div className="mb-5 flex items-center gap-4">
-              <span className="h-px w-10 bg-copper-600" />
-              <span className="label">{eyebrow}</span>
-            </div>
-            <h2 className="text-4xl font-semibold tracking-tight text-ink-50 md:text-6xl">
-              {title}
-            </h2>
+          <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
+            <h2 className="display text-[2.6rem] uppercase sm:text-6xl md:text-[4.5rem]">{title}</h2>
             {intro && (
-              <p className="mt-6 text-base leading-relaxed text-ink-300 md:text-lg">
+              <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-muted md:text-base">
                 {intro}
               </p>
             )}

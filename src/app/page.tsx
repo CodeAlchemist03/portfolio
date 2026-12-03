@@ -1,5 +1,6 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
+import Intro from '@/components/Intro';
 import Work from '@/components/Work';
 import Experience from '@/components/Experience';
 import Stack from '@/components/Stack';
@@ -11,9 +12,9 @@ import Contact from '@/components/Contact';
 export default function Home() {
   return (
     <>
-      <Nav />
+      <Hero />
       <main>
-        <Hero />
+        <Intro />
         <Work />
         <Experience />
         <Stack />
@@ -22,6 +23,7 @@ export default function Home() {
         <About />
       </main>
       <Contact />
+      <Nav />
     </>
   );
 }

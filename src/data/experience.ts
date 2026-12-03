@@ -38,9 +38,10 @@ export const experience: Role[] = [
       'Own the full lifecycle from requirements and solution architecture through deployment, analytics implementation and post-launch support.',
       'Deliver Shopify storefronts, headless commerce applications, Next.js platforms, ERP integrations, payment gateways and business automation workflows.',
       'Work directly with domestic and international stakeholders, including the PrimeStyle redevelopment in the US and the Chamunda Constructions site in Mumbai.',
-      'Built and run leelaramtechnologies.com, with product pages, case studies and 85+ articles on Shopify and merchandising; a mobile app, the company’s second product, is in development.',
+      'Built Upfront, an AI resume and career app for Android (React Native, Expo, a Hono AI server on Render), and launched it on Google Play in India in November 2026.',
+      'Built and run leelaramtechnologies.com: product pages, case studies, 45+ free tools and 125+ articles on Shopify, careers and building software.',
     ],
-    stack: ['Next.js', 'Shopify', 'Remix', 'Shopify Admin API', 'Web Pixels', 'Prisma', 'PostgreSQL', 'Node.js', 'Vercel'],
+    stack: ['Next.js', 'Shopify', 'Remix', 'Shopify Admin API', 'Web Pixels', 'React Native', 'Expo', 'Prisma', 'PostgreSQL', 'Node.js', 'Vercel'],
   },
   {
     company: 'Blazetrail Fintech Solutions',

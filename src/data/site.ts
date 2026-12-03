@@ -5,7 +5,7 @@ export const site = {
   url: 'https://sumitchavda.vercel.app',
   /* Kept under ~160 chars so search results don't truncate it. */
   metaDescription:
-    'Software engineer in Mumbai and founder of LeelaRam Technologies, maker of the SellRank Shopify app. Headless commerce on Next.js and the Shopify APIs.',
+    'Software engineer in Mumbai and founder of LeelaRam Technologies, maker of the SellRank Shopify app and the Upfront resume app. Headless commerce on Next.js.',
   location: 'Mumbai, India',
   email: 'sumitchavda3003@gmail.com',
   phone: '+91 98922 60330',
@@ -17,7 +17,7 @@ export const site = {
     youtube: 'https://youtube.com/@sumitchavda-w3h',
   },
   intro:
-    'I own a production headless commerce platform end to end — architecture, ERP and payment integrations, internal tooling, data pipelines and conversion experimentation — on Next.js, MongoDB and the Shopify APIs. I also founded LeelaRam Technologies, where I build SellRank, a Shopify app that ranks collections by what actually sells. Published GAN research at IEEE IGARSS 2025.',
+    'I own a production headless commerce platform end to end — architecture, ERP and payment integrations, internal tooling, data pipelines and conversion experimentation — on Next.js, MongoDB and the Shopify APIs. I also founded LeelaRam Technologies, where I build SellRank, a Shopify app that ranks collections by what actually sells, and Upfront, an AI resume and career app on Google Play. Published GAN research at IEEE IGARSS 2025.',
 } as const;
 
 /* The company I founded, and its first product. The structured data points at
@@ -37,6 +37,12 @@ export const company = {
     appStoreUrl: 'https://apps.shopify.com/sellrank-collection-sort',
     status: 'Live on the Shopify App Store',
   },
+  app: {
+    name: 'Upfront',
+    url: 'https://www.leelaramtechnologies.com/upfront',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.smartysumit.upfront',
+    status: 'Live on Google Play (India), free to download',
+  },
 } as const;
 
 export const metrics = [
@@ -46,11 +52,28 @@ export const metrics = [
   { value: '50+', label: 'Analytics events designed', note: 'GA4 / GTM / Ads / WebEngage' },
 ] as const;
 
+/* Floating dock links (short labels so the pill fits on phones). */
 export const navLinks = [
-  { href: '#work', label: 'Work' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#writing', label: 'Writing' },
-  { href: '#research', label: 'Research' },
   { href: '#about', label: 'About' },
+  { href: '#work', label: 'Work' },
+  { href: '#experience', label: 'Exp' },
+  { href: '#stack', label: 'Skills' },
+  { href: '#writing', label: 'Writing' },
+] as const;
+
+/* Words that run along the curved ribbon in the hero. */
+export const ribbon = [
+  'Shopify Apps',
+  'Next.js',
+  'Headless Commerce',
+  'React Native',
+  'TypeScript',
+  'MongoDB',
+  'PostgreSQL',
+  'GA4 / GTM',
+  'BigQuery',
+  'Remix',
+  'Founder, LeelaRam Technologies',
+  'SellRank',
+  'Upfront on Google Play',
 ] as const;

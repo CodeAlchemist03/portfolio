@@ -2,6 +2,7 @@ import Section from './ui/Section';
 import Reveal from './ui/Reveal';
 import { company } from '@/data/site';
 import { writing } from '@/data/writing';
+import { ArrowUpRight, BookIcon } from './ui/Icons';
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -11,39 +12,39 @@ const formatDate = (iso: string) =>
     timeZone: 'UTC',
   });
 
+const KIND: Record<string, string> = {
+  Engineering: 'border-blue-200 bg-blue-50 text-blue-800',
+  Essay: 'border-amber-300 bg-amber-50 text-amber-900',
+  Profile: 'border-violet-200 bg-violet-50 text-violet-800',
+};
+
 export default function Writing() {
   return (
     <Section
       id="writing"
-      eyebrow="Writing"
-      title="Notes from building"
-      intro={`I write about Shopify, merchandising and building software on the ${company.name} blog. Essays, a profile, and the engineering behind SellRank.`}
+      title="Writing"
+      intro={`I write about Shopify, merchandising and building software on the ${company.name} blog: essays, a profile, and the engineering behind SellRank.`}
     >
-      <div className="grid gap-px overflow-hidden rounded-xl border border-ink-800 bg-ink-800 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {writing.map((a, i) => (
-          <Reveal key={a.url} delay={i * 0.05} className="h-full">
+          <Reveal key={a.url} delay={(i % 3) * 0.05} className="h-full">
             <a
               href={a.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col bg-ink-900 p-7 transition-colors hover:bg-ink-850"
+              className="card card-hover group flex h-full flex-col p-6"
             >
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[10px] tracking-wider text-copper-400 uppercase">
+              <div className="flex items-center justify-between gap-3">
+                <span className={`rounded-md border px-2 py-0.5 text-[11px] font-extrabold ${KIND[a.kind] ?? ''}`}>
                   {a.kind}
                 </span>
-                <span
-                  className="text-ink-600 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-copper-400"
-                  aria-hidden
-                >
-                  ↗
-                </span>
+                <ArrowUpRight className="h-4 w-4 text-gray-400 transition-colors group-hover:text-black" />
               </div>
-              <h3 className="mt-4 text-lg leading-snug font-semibold tracking-tight text-ink-50 transition-colors group-hover:text-copper-400">
+              <h3 className="mt-4 font-display text-[1.05rem] leading-snug font-black tracking-tight text-black group-hover:underline">
                 {a.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-300">{a.summary}</p>
-              <p className="label mt-auto pt-6">
+              <p className="mt-3 text-[13px] leading-relaxed text-gray-600">{a.summary}</p>
+              <p className="mt-auto pt-5 text-[12px] font-bold text-gray-500">
                 <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingTime}
               </p>
             </a>
@@ -52,15 +53,17 @@ export default function Writing() {
       </div>
 
       <Reveal>
-        <a
-          href={company.blog}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-2 font-mono text-xs text-ink-200 transition-colors hover:text-copper-400"
-        >
-          <span className="border-b border-ink-600 pb-0.5">All articles on the {company.name} blog</span>
-          <span aria-hidden>↗</span>
-        </a>
+        <div className="mt-12 flex justify-center">
+          <a
+            href={company.blog}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn bg-black px-5 py-3 text-[14px] text-white shadow-[4px_4px_0_0_#7c3aed]"
+          >
+            <BookIcon />
+            All articles on the {company.name} blog
+          </a>
+        </div>
       </Reveal>
     </Section>
   );

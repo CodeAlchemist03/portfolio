@@ -1,12 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, Noto_Sans_Devanagari, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import StructuredData from '@/components/StructuredData';
 import { company, site } from '@/data/site';
 
-const inter = Inter({
-  variable: '--font-inter',
+const jakarta = Plus_Jakarta_Sans({
+  variable: '--font-jakarta',
   subsets: ['latin'],
+  display: 'swap',
+});
+
+const outfit = Outfit({
+  variable: '--font-outfit',
+  subsets: ['latin'],
+  weight: ['600', '700', '800', '900'],
+  display: 'swap',
+});
+
+const devanagari = Noto_Sans_Devanagari({
+  variable: '--font-devanagari',
+  subsets: ['devanagari'],
+  weight: ['800'],
   display: 'swap',
 });
 
@@ -77,8 +91,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1B1C1F',
-  colorScheme: 'dark',
+  themeColor: '#F7F6F0',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
@@ -89,7 +103,10 @@ export default function RootLayout({
   return (
     // Font variables live on <html> so the --font-sans / --font-mono theme
     // tokens (declared at :root) can resolve them.
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${outfit.variable} ${devanagari.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         {/* Without JS the IntersectionObserver never fires, so keep every
             revealed block visible rather than blank. */}
@@ -97,7 +114,7 @@ export default function RootLayout({
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body className="grain font-sans antialiased">
+      <body className="font-sans antialiased">
         <StructuredData />
         {children}
       </body>

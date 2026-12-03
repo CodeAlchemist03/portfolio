@@ -2,97 +2,106 @@ import Section from './ui/Section';
 import Reveal from './ui/Reveal';
 import Tag from './ui/Tag';
 import { work, type Work as WorkItem } from '@/data/work';
+import { ArrowUpRight, CheckCircle } from './ui/Icons';
 
-const STATUS: Record<WorkItem['status'], string> = {
-  live: 'Live',
-  building: 'In progress',
-  review: 'In App Store review',
+const STATUS: Record<WorkItem['status'], { label: string; cls: string }> = {
+  live: { label: 'Live', cls: 'text-emerald-700' },
+  building: { label: 'In progress', cls: 'text-amber-700' },
+  review: { label: 'In review', cls: 'text-violet-700' },
 };
+
+/* Shadow colour and icon-tile tint cycle per card. */
+const ACCENTS = [
+  { sh: 'sh-violet', tile: 'bg-violet-100 text-violet-700' },
+  { sh: 'sh-amber', tile: 'bg-amber-100 text-amber-700' },
+  { sh: 'sh-blue', tile: 'bg-blue-100 text-blue-700' },
+  { sh: 'sh-yellow', tile: 'bg-yellow-100 text-yellow-700' },
+  { sh: 'sh-emerald', tile: 'bg-emerald-100 text-emerald-700' },
+  { sh: 'sh-double', tile: 'bg-orange-100 text-orange-700' },
+];
 
 export default function Work() {
   return (
     <Section
       id="work"
-      eyebrow="Selected work"
-      title="Products & platforms"
-      intro="The Shopify app I build at LeelaRam Technologies, and the commerce and lead-generation platforms I designed, built and still maintain. Projects marked Rebuilt v2 were taken through a second, ground-up rebuild — new architecture, not a reskin."
+      title="Projects"
+      intro="The products I build at LeelaRam Technologies (SellRank on the Shopify App Store and Upfront on Google Play) and the commerce and lead-generation platforms I designed, built and still maintain. “Rebuilt v2” means a second, ground-up rebuild: new architecture, not a reskin."
     >
-      <div className="space-y-px overflow-hidden rounded-xl border border-ink-800 bg-ink-800">
-        {work.map((p, i) => (
-          <Reveal key={p.slug} delay={i * 0.06}>
-            <article className="group relative bg-ink-900 p-7 transition-colors hover:bg-ink-850 md:p-10">
-              {/* Copper hairline that wipes in on hover. */}
-              <span className="rule absolute inset-x-0 top-0 h-px scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
-
-              <div className="grid gap-8 md:grid-cols-[minmax(0,15rem)_1fr] md:gap-12">
-                <div>
-                  <span className="label">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-ink-50 md:text-3xl">
-                    {p.name}
-                  </h3>
-                  <p className="mt-1.5 text-sm text-ink-300">{p.kind}</p>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-wider uppercase ${
-                        p.status === 'live'
-                          ? 'border-emerald-500/25 bg-emerald-500/8 text-emerald-400'
-                          : 'border-copper-600/30 bg-copper-600/8 text-copper-400'
-                      }`}
-                    >
-                      <span
-                        className={`h-1 w-1 rounded-full ${
-                          p.status === 'live' ? 'bg-emerald-400' : 'bg-copper-400'
-                        }`}
-                      />
-                      {STATUS[p.status]}
-                    </span>
-                    {p.rebuilt && (
-                      <span className="rounded-full border border-ink-700 px-2.5 py-1 font-mono text-[10px] tracking-wider text-ink-300 uppercase">
-                        Rebuilt v2
-                      </span>
-                    )}
+      <div className="grid gap-7 md:grid-cols-2">
+        {work.map((p, i) => {
+          const a = ACCENTS[i % ACCENTS.length];
+          const status = STATUS[p.status];
+          return (
+            <Reveal key={p.slug} delay={(i % 2) * 0.06} className="h-full">
+              <article className={`card card-hover ${a.sh} flex h-full flex-col p-6 md:p-7`}>
+                <div className="flex items-start gap-4">
+                  <span className={`tile h-12 w-12 shrink-0 font-display text-xl font-black ${a.tile}`}>
+                    {p.name.charAt(0)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h3 className="font-display text-xl leading-tight font-black tracking-tight text-black md:text-[1.4rem]">
+                        {p.name}
+                      </h3>
+                      {p.rebuilt && (
+                        <span className="rounded-md border border-black/15 bg-gray-100 px-2 py-0.5 text-[11px] font-bold text-gray-700">
+                          Rebuilt v2
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[13px] font-semibold text-gray-500">{p.kind}</p>
                   </div>
-
-                  <p className="label mt-4">{p.year}</p>
-
-                  {p.url && (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-ink-200 transition-colors hover:text-copper-400"
-                    >
-                      <span className="border-b border-ink-600 pb-0.5 group-hover:border-copper-600">
-                        {new URL(p.url).hostname.replace('www.', '')}
-                      </span>
-                      <span aria-hidden>↗</span>
-                    </a>
-                  )}
                 </div>
 
-                <div>
-                  <p className="leading-relaxed text-ink-200">{p.summary}</p>
+                <div className="my-5 h-px bg-black/10" />
 
-                  <ul className="mt-6 space-y-3">
+                <p className="text-[14px] leading-relaxed text-gray-700">{p.summary}</p>
+
+                <details className="group mt-4">
+                  <summary className="cursor-pointer list-none text-[13px] font-extrabold text-blue-700 select-none hover:underline">
+                    <span className="group-open:hidden">Show highlights ({p.highlights.length})</span>
+                    <span className="hidden group-open:inline">Hide highlights</span>
+                  </summary>
+                  <ul className="mt-3 space-y-2.5">
                     {p.highlights.map((h) => (
-                      <li key={h} className="flex gap-3.5 text-sm leading-relaxed text-ink-300">
-                        <span className="mt-2 h-px w-3.5 shrink-0 bg-ink-600" aria-hidden />
+                      <li key={h} className="flex gap-2.5 text-[13px] leading-relaxed text-gray-700">
+                        <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                         <span>{h}</span>
                       </li>
                     ))}
                   </ul>
+                </details>
 
-                  <ul className="mt-7 flex flex-wrap gap-2">
+                <div className="mt-auto pt-5">
+                  <div className="flex items-center justify-between gap-3 border-t border-black/10 pt-4 text-[13px]">
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-extrabold text-blue-700 hover:underline"
+                      >
+                        {new URL(p.url).hostname.replace('www.', '')}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ) : (
+                      <span className="font-semibold text-gray-500">{p.year}</span>
+                    )}
+                    <span className={`font-bold ${status.cls}`}>
+                      {status.label}
+                      {p.url && <span className="font-semibold text-gray-400"> · {p.year}</span>}
+                    </span>
+                  </div>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
                     {p.stack.map((s) => (
                       <Tag key={s}>{s}</Tag>
                     ))}
                   </ul>
                 </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
     </Section>
   );

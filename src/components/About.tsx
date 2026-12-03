@@ -1,47 +1,53 @@
 import Section from './ui/Section';
 import Reveal from './ui/Reveal';
 import { certifications, education } from '@/data/experience';
+import { ArrowUpRight, AwardIcon, BookIcon, CheckCircle } from './ui/Icons';
 
+/* Education, certifications and the video résumé. */
 export default function About() {
   return (
     <Section
-      id="about"
-      eyebrow="About"
-      title="Background"
-      intro="I finished a B.Tech in AI/ML while shipping production commerce platforms — the research and the engineering have run in parallel from the start."
+      id="education"
+      title="Education"
+      intro="I finished a B.Tech in AI/ML while shipping production commerce platforms: the research and the engineering ran in parallel from the start."
     >
-      <div className="grid gap-px overflow-hidden rounded-xl border border-ink-800 bg-ink-800 lg:grid-cols-2">
-        {/* Education */}
+      <div className="grid gap-7 lg:grid-cols-2">
         <Reveal className="h-full">
-          <div className="flex h-full flex-col bg-ink-900 p-8 md:p-10">
-            <span className="label">Education</span>
-            <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink-50 md:text-2xl">
+          <div className="card card-hover sh-yellow flex h-full flex-col p-6 md:p-8">
+            <h3 className="flex items-center gap-2 font-display text-lg font-black tracking-tight text-black uppercase">
+              <BookIcon className="h-5 w-5 text-amber-600" />
               {education.school}
             </h3>
-            <p className="mt-2 text-ink-300">{education.degree}</p>
+            <p className="mt-2 text-[14px] text-gray-700">{education.degree}</p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <div>
-                <p className="font-mono text-2xl text-copper-400">{education.grade}</p>
-                <p className="label mt-1">Final standing</p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+                <p className="font-display text-2xl font-black text-amber-600">{education.grade}</p>
+                <p className="mt-1 text-[11px] font-bold text-gray-600 uppercase">Final standing</p>
               </div>
-              <div>
-                <p className="font-mono text-2xl text-ink-100">{education.dates}</p>
-                <p className="label mt-1">Duration</p>
+              <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+                <p className="font-display text-2xl font-black text-blue-700">{education.dates}</p>
+                <p className="mt-1 text-[11px] font-bold text-gray-600 uppercase">Duration</p>
               </div>
             </div>
 
-            <p className="mt-6 text-sm text-ink-300">{education.leadership}</p>
+            <p className="mt-5 flex items-center gap-2 text-[13px] font-semibold text-gray-700">
+              <CheckCircle className="h-4 w-4 text-emerald-600" />
+              {education.leadership}
+            </p>
 
-            <div className="mt-auto pt-8">
-              <span className="label">Certifications</span>
-              <ul className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-auto pt-7">
+              <p className="flex items-center gap-2 text-[13px] font-extrabold text-black">
+                <AwardIcon className="h-4 w-4 text-violet-600" />
+                Certifications
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
                 {certifications.map((c) => (
                   <li
                     key={c}
-                    className="rounded-full border border-ink-700 bg-ink-850 px-3 py-1 font-mono text-[11px] tracking-wide text-ink-300"
+                    className="rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[12px] font-bold text-blue-800"
                   >
-                    {c}
+                    ✓ {c}
                   </li>
                 ))}
               </ul>
@@ -49,21 +55,17 @@ export default function About() {
           </div>
         </Reveal>
 
-        {/* Video résumé */}
-        <Reveal delay={0.08} className="h-full">
-          <div className="flex h-full flex-col bg-ink-900 p-8 md:p-10">
-            <span className="label">Video résumé</span>
-            <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink-50 md:text-2xl">
-              Two minutes, in my own words
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-300">
-              A short walkthrough of how I work and what I&apos;ve built.
+        <Reveal delay={0.06} className="h-full">
+          <div className="card card-hover sh-blue flex h-full flex-col p-6 md:p-8">
+            <h3 className="font-display text-lg font-black tracking-tight text-black uppercase">Video résumé</h3>
+            <p className="mt-2 text-[14px] text-gray-700">
+              Two minutes, in my own words: how I work and what I&apos;ve built.
             </p>
 
-            <div className="mt-6 overflow-hidden rounded-lg border border-ink-800">
+            <div className="mt-5 overflow-hidden rounded-xl border-2 border-black shadow-[3px_3px_0_0_#111]">
               <iframe
                 src="https://www.youtube-nocookie.com/embed/rdqrq79y2Mo"
-                title="Sumit Chavda — video résumé"
+                title="Sumit Chavda, video résumé"
                 loading="lazy"
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
@@ -72,15 +74,15 @@ export default function About() {
               />
             </div>
 
-            <div className="mt-auto pt-8">
+            <div className="mt-auto pt-6">
               <a
                 href="https://youtu.be/rdqrq79y2Mo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs text-ink-200 transition-colors hover:text-copper-400"
+                className="inline-flex items-center gap-1 text-[13px] font-extrabold text-blue-700 hover:underline"
               >
-                <span className="border-b border-ink-600 pb-0.5">Watch on YouTube</span>
-                <span aria-hidden>↗</span>
+                Watch on YouTube
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

@@ -1,36 +1,28 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------
-   Design tokens — monochrome ink with a single copper accent.
+   Design tokens: warm paper, black ink, hard offset shadows and a
+   bright accent set (amber, violet, blue, yellow, emerald).
    ------------------------------------------------------------------ */
 @theme {
-  /* Neutral charcoal ramp — deliberately not black, so large surfaces read as
-     grey rather than blacked out. ink-950 is the page background. */
-  --color-ink-950: #1b1c1f;
-  --color-ink-900: #232428;
-  --color-ink-850: #292b30;
-  --color-ink-800: #34363d;
-  --color-ink-700: #43464e;
-  --color-ink-600: #575a63;
-  --color-ink-400: #909399;
-  --color-ink-300: #b9bbc1;
-  --color-ink-200: #d5d7db;
-  --color-ink-100: #eaebed;
-  --color-ink-50: #fafafb;
+  --color-paper: #f7f6f0;
+  --color-ink: #111111;
+  --color-muted: #4b5563;
 
-  --color-copper-400: #e0975a;
-  --color-copper-500: #c8783c;
-  --color-copper-600: #b87333;
-
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-jakarta), sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, 'SF Mono', monospace;
+  --font-deva: var(--font-devanagari), var(--font-outfit), sans-serif;
 
-  --animate-marquee: marquee 42s linear infinite;
+  --animate-wave: wave 2.4s ease-in-out infinite;
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
 }
 
 /* ------------------------------------------------------------------
@@ -38,87 +30,112 @@
    ------------------------------------------------------------------ */
 html {
   scroll-behavior: smooth;
-  /* Offset anchor targets so the fixed nav doesn't cover section headings. */
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 2rem;
 }
 
 body {
-  background-color: var(--color-ink-950);
-  color: var(--color-ink-100);
+  background-color: var(--color-paper);
+  /* Faint notebook grid over the whole page. */
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+  color: #1f2937;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: var(--color-copper-600);
-  color: #fff;
+  background-color: #fbbf24;
+  color: #111;
 }
 
-/* Fine grain over the whole page — keeps large flat black areas from
-   banding and adds a bit of texture. */
-.grain::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Hairline grid backdrop used behind the hero. */
-.grid-lines {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 90% 60% at 50% 35%, #000 40%, transparent 100%);
-}
-
-/* Small uppercase mono label used for section eyebrows and metadata. */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-ink-400);
-}
-
-/* Copper hairline that grows on hover — used on cards and links. */
-.rule {
-  background: linear-gradient(
-    to right,
-    var(--color-copper-600),
-    var(--color-copper-400),
-    transparent
-  );
+/* Huge display headings: heavy Outfit with tight tracking. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: #000;
 }
 
 /* ------------------------------------------------------------------
-   Scroll reveal — hidden state is CSS-only so SSR and client markup match.
+   Card: black outline + hard offset shadow. Colour comes from --sh.
+   ------------------------------------------------------------------ */
+.card {
+  --sh: #111;
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 1.1rem;
+  box-shadow: 5px 5px 0 0 var(--sh);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--sh);
+}
+.sh-amber { --sh: #f59e0b; }
+.sh-violet { --sh: #7c3aed; }
+.sh-blue { --sh: #2563eb; }
+.sh-yellow { --sh: #eab308; }
+.sh-emerald { --sh: #10b981; }
+.card.sh-double { box-shadow: 4px 4px 0 0 #f59e0b, 8px 8px 0 0 #7c3aed; }
+.card.sh-double.card-hover:hover { box-shadow: 6px 6px 0 0 #f59e0b, 11px 11px 0 0 #7c3aed; }
+
+/* Outlined button / chip with a hard shadow. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid #111;
+  border-radius: 0.8rem;
+  box-shadow: 3px 3px 0 0 #111;
+  font-weight: 800;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 #111;
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 #111;
+}
+
+/* Icon tile at the top of cards. */
+.tile {
+  display: grid;
+  place-items: center;
+  border: 2px solid #111;
+  border-radius: 0.75rem;
+  box-shadow: 2px 2px 0 0 #111;
+}
+
+/* Soft warm glow behind the hero. */
+.glow {
+  background: radial-gradient(closest-side, rgba(251, 191, 36, 0.22), transparent);
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveal. The hidden state is CSS-only so SSR and client match.
    ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(22px);
     transition:
       opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0s);
-    will-change: opacity, transform;
   }
-
   [data-reveal].is-visible {
     opacity: 1;
     transform: none;
-    will-change: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

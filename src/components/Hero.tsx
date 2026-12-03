@@ -1,138 +1,92 @@
-import Image from 'next/image';
-import portrait from '@/assets/profile.jpeg';
-import { company, metrics, site } from '@/data/site';
+import { TopBar } from './Nav';
+import { company, metrics, ribbon, site } from '@/data/site';
+import { SparkIcon } from './ui/Icons';
+
+const METRIC_COLOURS = ['text-amber-500', 'text-violet-600', 'text-blue-600', 'text-emerald-600'];
+
+/* The skills ribbon: one long line of text flowing along a wave behind the
+   name. SMIL animation, so it needs no client JavaScript. */
+function Ribbon() {
+  const line = Array.from({ length: 3 }, () => ribbon.join('  /  ')).join('  /  ');
+  return (
+    <svg
+      className="pointer-events-none absolute inset-x-0 top-[45%] z-0 hidden h-[260px] w-full -translate-y-1/2 select-none md:top-1/2 md:block"
+      viewBox="0 0 1440 260"
+      preserveAspectRatio="none"
+      aria-hidden
+    >
+      <defs>
+        <path id="ribbon-path" d="M-40 60 C 260 260, 520 230, 720 120 S 1180 -20, 1480 190" />
+      </defs>
+      <text className="fill-gray-500 font-mono text-[13px] font-semibold tracking-[0.08em] uppercase">
+        <textPath href="#ribbon-path" startOffset="0">
+          {line}
+          <animate attributeName="startOffset" from="0%" to="-100%" dur="60s" repeatCount="indefinite" />
+        </textPath>
+      </text>
+    </svg>
+  );
+}
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28">
-      <div className="grid-lines pointer-events-none absolute inset-0" />
-      {/* Warm bloom behind the headline — the only colour on the page at rest. */}
-      <div className="pointer-events-none absolute -top-24 left-1/3 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-copper-600/12 blur-[140px]" />
+    <header id="top" className="relative overflow-hidden pb-16 md:pb-24">
+      <TopBar />
 
-      <div className="relative mx-auto max-w-6xl px-6 md:px-10">
-        <div className="grid items-center gap-14 md:grid-cols-[1.35fr_1fr] md:gap-16">
-          <div>
-            <div className="mb-8 flex flex-wrap items-center gap-2.5">
-              <a
-                href={company.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-full border border-copper-600/40 bg-ink-900/60 py-1.5 pr-4 pl-2.5 backdrop-blur transition-colors hover:border-copper-500"
-              >
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-copper-400 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-copper-500" />
-                </span>
-                <span className="font-mono text-[11px] tracking-wider text-ink-200">
-                  {company.role} @ {company.name}
-                </span>
-              </a>
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-ink-700 bg-ink-900/60 py-1.5 pr-4 pl-2.5 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-ink-400" />
-                <span className="font-mono text-[11px] tracking-wider text-ink-300">
-                  Software Engineer @ Lucira Jewelry
-                </span>
-              </span>
-            </div>
+      <div className="glow pointer-events-none absolute top-24 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full" />
+      <Ribbon />
 
-            <h1 className="text-[2.75rem] leading-[0.95] font-semibold tracking-[-0.03em] text-ink-50 sm:text-6xl lg:text-[5.25rem]">
-              Sumit
-              <br />
-              Chavda
-            </h1>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 text-center md:px-8 md:pt-20">
+        <h1 className="display text-[5.2rem] sm:text-[8rem] md:text-[10.5rem]">SUMIT</h1>
+        <p
+          className="mt-1 font-deva text-[4.2rem] leading-[1.15] font-extrabold text-gray-400 sm:text-[6rem] md:text-[7.5rem]"
+          lang="hi"
+          aria-label="Chavda"
+        >
+          चावडा
+        </p>
 
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-200 md:text-xl">
-              I build and own{' '}
-              <span className="text-copper-400">headless commerce platforms</span> — architecture,
-              ERP and payment integrations, internal tooling, data pipelines and conversion
-              experimentation.
-            </p>
-
-            <p className="mt-5 max-w-xl leading-relaxed text-ink-300">
-              I also founded{' '}
-              <a
-                href={company.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-b border-ink-600 text-ink-100 transition-colors hover:border-copper-600 hover:text-copper-400"
-              >
-                {company.name}
-              </a>
-              , where I build{' '}
-              <a
-                href={company.product.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-b border-ink-600 text-ink-100 transition-colors hover:border-copper-600 hover:text-copper-400"
-              >
-                {company.product.name}
-              </a>
-              , a Shopify app that ranks collections by what actually sells. It&apos;s{' '}
-              <a
-                href={company.product.appStoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-b border-ink-600 text-ink-100 transition-colors hover:border-copper-600 hover:text-copper-400"
-              >
-                live on the Shopify App Store
-              </a>
-              .
-            </p>
-
-            <p className="mt-5 max-w-xl leading-relaxed text-ink-400">
-              Next.js, MongoDB and the Shopify APIs in production at scale. Published GAN research
-              at IEEE IGARSS 2025. B.Tech CE (AI/ML), CGPI 9.6/10.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a
-                href="#work"
-                className="group inline-flex items-center gap-2 rounded-full bg-ink-50 px-6 py-3 text-sm font-medium text-ink-950 transition-colors hover:bg-copper-400"
-              >
-                View selected work
-                <span className="transition-transform group-hover:translate-x-0.5">→</span>
-              </a>
-              <a
-                href={site.resume}
-                download="Sumit_Chavda_Resume.pdf"
-                className="inline-flex items-center gap-2 rounded-full border border-ink-700 px-6 py-3 text-sm text-ink-100 transition-colors hover:border-copper-600 hover:text-copper-400"
-              >
-                Download résumé
-              </a>
-            </div>
-
-            <p className="label mt-9">{site.location} · Available for select engagements</p>
-          </div>
-
-          {/* Portrait — shown as-is, no filters or tint overlays. The frame uses
-              the photo's native 3:4 ratio, so nothing is cropped or distorted. */}
-          <div className="relative mx-auto w-full max-w-[15rem] sm:max-w-[17rem] md:max-w-[21rem]">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-ink-700">
-              <Image
-                src={portrait}
-                alt="Sumit Chavda"
-                fill
-                priority
-                sizes="(max-width: 640px) 240px, (max-width: 768px) 272px, 336px"
-                className="object-cover"
-              />
-            </div>
-          </div>
+        <div className="mt-6 flex justify-center">
+          <span className="btn bg-amber-400 px-4 py-2 text-[13px] text-black sm:text-sm">
+            <SparkIcon />
+            Software Engineer | Founder, {company.name}
+          </span>
         </div>
 
-        {/* Metrics strip */}
-        <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink-800 bg-ink-800 md:mt-28 md:grid-cols-4">
-          {metrics.map((m) => (
-            <div key={m.label} className="bg-ink-900 p-6">
-              <dt className="font-mono text-3xl font-medium tracking-tight text-copper-400 md:text-4xl">
+        <p className="mx-auto mt-5 max-w-2xl text-[15px] font-semibold text-gray-800 md:text-base">
+          Headless commerce, Shopify apps &amp; analytics engineering · building{' '}
+          <a
+            href={company.product.appStoreUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b-[3px] border-amber-400 font-extrabold text-black hover:bg-amber-100"
+          >
+            {company.product.name}
+          </a>{' '}
+          &amp;{' '}
+          <a
+            href={company.app.playUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-b-[3px] border-violet-400 font-extrabold text-black hover:bg-violet-100"
+          >
+            {company.app.name}
+          </a>{' '}
+          · {site.location}
+        </p>
+
+        <dl className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          {metrics.map((m, i) => (
+            <div key={m.label} className="card card-hover px-4 py-4 text-left">
+              <dt className={`font-display text-3xl font-black tracking-tight md:text-[2.2rem] ${METRIC_COLOURS[i % 4]}`}>
                 {m.value}
               </dt>
-              <dd className="mt-2.5 text-sm leading-snug font-medium text-ink-100">{m.label}</dd>
-              <dd className="mt-1 text-xs leading-snug text-ink-400">{m.note}</dd>
+              <dd className="mt-1 text-[13px] leading-snug font-bold text-black">{m.label}</dd>
+              <dd className="mt-0.5 text-[11px] leading-snug text-gray-500">{m.note}</dd>
             </div>
           ))}
         </dl>
       </div>
-    </section>
+    </header>
   );
 }

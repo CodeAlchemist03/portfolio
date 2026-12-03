@@ -2,37 +2,38 @@ import Section from './ui/Section';
 import Reveal from './ui/Reveal';
 import Tag from './ui/Tag';
 import { research } from '@/data/work';
+import { AwardIcon, CheckCircle } from './ui/Icons';
 
 export default function Research() {
   return (
-    <Section id="research" eyebrow="Research" title="Published work">
+    <Section id="research" title="Research">
       <Reveal>
-        <article className="group relative overflow-hidden rounded-xl border border-ink-800 bg-ink-900/40 p-8 md:p-12">
-          <div className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-copper-600/8 blur-[100px]" />
+        <article className="card card-hover sh-double mx-auto max-w-4xl p-6 md:p-9">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="tile h-11 w-11 bg-violet-100 text-violet-700">
+              <AwardIcon className="h-5 w-5" />
+            </span>
+            <span className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-extrabold text-amber-900">
+              IEEE IGARSS 2025
+            </span>
+          </div>
 
-          <div className="relative">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full border border-copper-600/30 bg-copper-600/8 px-2.5 py-1 font-mono text-[10px] tracking-wider text-copper-400 uppercase">
-                IEEE IGARSS 2025
-              </span>
-              <span className="rounded-full border border-ink-700 px-2.5 py-1 font-mono text-[10px] tracking-wider text-ink-300 uppercase">
-                {research.status}
-              </span>
-            </div>
+          <h3 className="mt-5 font-display text-xl leading-snug font-black tracking-tight text-black md:text-2xl">
+            {research.title}
+          </h3>
+          <p className="mt-2 text-[13px] font-extrabold text-amber-700">{research.venue}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-gray-700">{research.summary}</p>
 
-            <h3 className="mt-6 max-w-3xl text-xl leading-snug font-semibold tracking-tight text-ink-50 md:text-3xl">
-              {research.title}
-            </h3>
-
-            <p className="label mt-4">{research.venue}</p>
-
-            <p className="mt-6 max-w-3xl leading-relaxed text-ink-300">{research.summary}</p>
-
-            <ul className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
+            <ul className="flex flex-wrap gap-1.5">
               {research.stack.map((s) => (
                 <Tag key={s}>{s}</Tag>
               ))}
             </ul>
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-emerald-700">
+              <CheckCircle />
+              {research.status}
+            </span>
           </div>
         </article>
       </Reveal>
