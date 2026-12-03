@@ -39,6 +39,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+/* Google Search Console verification token; empty until Sumit adds the property. */
+const GOOGLE_SITE_VERIFICATION = '';
+
 /* Under 60 characters so search results show it whole. */
 const title = `${site.name} | Full-Stack Engineer & Founder, ${company.name.split(' ')[0]}`;
 
@@ -97,6 +100,8 @@ export const metadata: Metadata = {
     },
   },
   formatDetection: { telephone: false, email: false, address: false },
+  // Search Console ownership tag (HTML-tag method). Paste only the content value.
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export const viewport: Viewport = {
