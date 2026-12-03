@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Noto_Sans_Devanagari, Noto_Sans_Gujarati, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import './effects.css';
 import StructuredData from '@/components/StructuredData';
 import Cursor from '@/components/fx/Cursor';
 import { company, site } from '@/data/site';
