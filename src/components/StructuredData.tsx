@@ -31,7 +31,9 @@ export default function StructuredData() {
       isPartOf: { '@id': WEBSITE },
       mainEntity: { '@id': PERSON },
       about: { '@id': PERSON },
-      dateModified: '2026-12-03',
+      // Google wants a full ISO 8601 date-time with a timezone here, not a bare date.
+      dateCreated: '2025-09-12T00:00:00+05:30',
+      dateModified: '2026-12-03T16:12:00+05:30',
       inLanguage: 'en-IN',
     },
     {
