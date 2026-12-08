@@ -90,7 +90,7 @@ export const work: Work[] = [
     rebuilt: true,
     year: 'Sep 2025 — present',
     role:
-      'Software Engineer. I develop across the whole platform with the Lucira engineering team: storefront, API, admin, POS, the Shopify store, tracking and every integration.',
+      'Software Engineer. I develop across the whole platform with the Lucira engineering team: the Shopify Liquid store that ran production first, then the headless storefront, API, admin, POS, tracking and every integration.',
     summary:
       'Lucira Jewelry is a D2C lab-grown diamond jewellery brand with an online store and a network of retail stores across India. Its commerce runs on a platform of connected systems: a headless Next.js storefront on the Shopify Storefront API, a Fastify + MongoDB commerce API with about 250 endpoints, an admin dashboard, an in-store point of sale, a design-and-workflow panel and the Shopify store itself, wired to the Ornaverse ERP, Zoho CRM, FreJun, WebEngage, Razorpay and PhonePe. Together they serve ~500K monthly sessions.',
     highlights: [
@@ -109,9 +109,9 @@ export const work: Work[] = [
         stack: 'Next.js 16, React 19, Redux Toolkit, Shopify Storefront API',
       },
       {
-        name: 'Shopify store',
-        what: 'The catalogue, inventory, discounts, orders and returns backbone behind the headless site; the Liquid theme ran the live store before and during the cutover.',
-        stack: 'Shopify, Liquid, metafields and metaobjects, Admin API',
+        name: 'Shopify store · luciraonline.myshopify.com',
+        what: 'The production storefront before the headless launch: a custom Liquid theme built on Dawn. It is still the catalogue, inventory, discounts, orders and returns backbone behind the headless site.',
+        stack: 'Shopify, Liquid (Dawn 15.4.0 base), metafields and metaobjects, GoKwik, Admin API',
       },
       {
         name: 'Commerce API',
@@ -147,6 +147,17 @@ export const work: Work[] = [
           'A ring sizer that calibrates the screen against a card or coin, then measures a ring or paper strip, with 15 tracked steps.',
           'Self-serve returns through Shopify’s returns API, with a 15-day window and insurance lines kept non-returnable.',
           'Lead capture: appointment booking, franchise enquiries, exhibition claims, an OTP spin wheel, scratch cards and the newsletter.',
+        ],
+      },
+      {
+        title: 'The Shopify store before headless',
+        intro: 'Before the headless storefront, luciraonline.myshopify.com was the live production site. I developed it as a custom Liquid theme on Shopify’s Dawn 15.4.0, and it still runs the store behind the scenes.',
+        items: [
+          'About 25 custom theme sections: shop by shape, shop the look, styled by Lucira, store experience, gifting, collection grids, bestsellers, card grids, a founder story, why Lucira, trust icons, “featured in”, FAQs and blogs.',
+          'Sticky add-to-cart, popular searches, an announcement bar and popup, and a custom login section.',
+          'Gold, silver and platinum rate pages rendered by the theme, which the headless site later rebuilt on metaobjects.',
+          'GoKwik checkout, Google Tag Manager, WebEngage, Zoho SalesIQ and Nector reviews and loyalty, wired into the theme.',
+          'Kept live and stable during the cutover, and kept as the catalogue, checkout and order system the headless site runs on.',
         ],
       },
       {

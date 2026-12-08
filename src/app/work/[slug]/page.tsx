@@ -6,6 +6,7 @@ import Tag from '@/components/ui/Tag';
 import { ArrowUpRight, CheckCircle, ChevronRight, MailIcon } from '@/components/ui/Icons';
 import { company, site } from '@/data/site';
 import { work } from '@/data/work';
+import { LuciraDeep, LuciraTop } from '@/components/case/LuciraShowcase';
 
 export const dynamicParams = false;
 
@@ -141,6 +142,8 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         </Reveal>
 
+        {p.slug === 'lucira' && <LuciraTop />}
+
         <Reveal>
           <section className="card mt-9 p-6 md:p-9" aria-labelledby="built">
             <h2 id="built" className="font-display text-2xl font-black tracking-tight text-black">
@@ -181,6 +184,8 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </section>
         )}
+
+        {p.slug === 'lucira' && <LuciraDeep />}
 
         {p.sections && (
           <section className="mt-16" aria-labelledby="in-detail">
