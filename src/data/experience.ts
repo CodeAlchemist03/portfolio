@@ -21,7 +21,7 @@ export const experience: Role[] = [
       'Shipped Vault of Dreams, a 9+1-month jewellery savings plan, end to end: Razorpay recurring payments, ERP enrolment, instalment tracking and receipts. Rebuilt the ERP integration twice through breaking upstream schema changes.',
       'Built a metaobject-driven system for live gold, silver and platinum rate pages across 200+ Indian cities, with hourly ISR, per-metal sitemaps and a rate calculator on one shared rate-update path; legacy URLs were preserved to keep rankings.',
       'Cut Largest Contentful Paint by 55% (28.0s → 12.7s); shipped and measured conversion changes such as social proof, above-the-fold offers, paginated reviews and rage-click fixes.',
-      'Designed and maintain 45+ GA4/GTM dataLayer events; modelled BigQuery tables behind a Python REST API that triggers WebEngage notifications, and set up Google Ads conversion tracking with order-level UTM attribution.',
+      'Designed and maintain 44 GA4/GTM dataLayer events; modelled BigQuery tables behind a Python REST API that triggers WebEngage notifications, and set up Google Ads conversion tracking with order-level UTM attribution.',
       'Built MongoDB-backed admin dashboards that let marketing and operations update rates, offers and city content without engineering, and contributed to the in-store POS (Next.js).',
     ],
     stack: ['Next.js', 'Fastify', 'MongoDB', 'Shopify APIs', 'Razorpay', 'BigQuery', 'GA4', 'GTM', 'GCP'],

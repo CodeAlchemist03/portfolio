@@ -17,6 +17,12 @@ export type Work = {
   metaDescription: string;
   /** Deeper pages about this project on leelaramtechnologies.com. */
   more?: { label: string; href: string }[];
+  /** The systems that make up the project (shown as a grid on its page). */
+  systems?: { name: string; what: string; stack: string }[];
+  /** Detailed sections for the project page: each is a card with a list. */
+  sections?: { title: string; intro?: string; items: string[] }[];
+  /** Short line under the page title saying how the work was done. */
+  role?: string;
 };
 
 /* Every figure here matches the verified résumé (workspace resume/AUDIT.md,
@@ -74,25 +80,141 @@ export const work: Work[] = [
   },
   {
     slug: 'lucira',
-    pageTitle: 'Lucira Jewelry: Headless Shopify Commerce',
+    pageTitle: 'Lucira Jewelry: Headless Commerce Platform',
     metaDescription:
-      'How Sumit Chavda helped move Lucira Jewelry to a headless Next.js + Shopify storefront serving ~500K monthly sessions, with payments, SEO and analytics.',
+      'Lucira Jewelry’s commerce platform: headless Next.js + Shopify storefront, Fastify API, admin, in-store POS, ERP, CRM, payments and 44 tracked events.',
     name: 'Lucira Jewelry',
     kind: 'Headless commerce platform',
     url: 'https://www.lucirajewelry.com/',
     status: 'live',
     rebuilt: true,
-    year: '2025 — present',
+    year: 'Sep 2025 — present',
+    role:
+      'Software Engineer. I develop across the whole platform with the Lucira engineering team: storefront, API, admin, POS, the Shopify store, tracking and every integration.',
     summary:
-      'Core engineer on the move of a D2C lab-grown diamond jewellery brand from a Liquid Shopify theme to a headless storefront on Next.js (App Router), the Shopify Storefront API and a Fastify + MongoDB backend, serving ~500K monthly sessions across a 70-route storefront.',
+      'Lucira Jewelry is a D2C lab-grown diamond jewellery brand with an online store and a network of retail stores across India. Its commerce runs on a platform of connected systems: a headless Next.js storefront on the Shopify Storefront API, a Fastify + MongoDB commerce API with about 250 endpoints, an admin dashboard, an in-store point of sale, a design-and-workflow panel and the Shopify store itself, wired to the Ornaverse ERP, Zoho CRM, FreJun, WebEngage, Razorpay and PhonePe. Together they serve ~500K monthly sessions.',
     highlights: [
-      'Shipped Vault of Dreams, a 9+1-month jewellery savings plan, end to end: Razorpay recurring payments, ERP enrolment, instalment tracking and receipts.',
-      'Moved the savings-scheme product from a separate subdomain onto the main domain at full parity through a staged cutover, collapsing two codebases and hosting stacks into one.',
-      'Built a metaobject-driven system for live gold, silver and platinum rate pages across 200+ Indian cities, with hourly ISR, per-metal sitemaps and a rate calculator on one shared rate-update path.',
+      'Core engineer on the move from a Liquid Shopify theme to the headless Next.js storefront: 71 pages, a custom checkout, accounts, and legacy URLs preserved with 63 permanent redirects.',
+      'Shipped Vault of Dreams, a 9+1-month jewellery savings plan, end to end: Razorpay recurring payments, ERP enrolment and receipts, instalment tracking and WebEngage sync.',
+      'Built a metaobject-driven system for live gold, silver and platinum rate pages across 214 cities in 37 states and union territories, with hourly ISR, per-metal sitemaps and rate calculators.',
       'Cut Largest Contentful Paint by 55% (28.0s → 12.7s) through image optimisation, code splitting and render-path fixes.',
-      'A pincode-based nearest-store journey, a calibrated ring-size tool, and self-serve returns on Shopify’s Admin returns API.',
+      'Designed 44 GTM/GA4 events across the funnel, with UTM, gclid and fbclid attribution carried through to orders, and GA4 funnel reports in the admin.',
+      'Integrated the Ornaverse ERP (customers, schemes, receipts, invoices, credit notes), Olocker jewellery insurance in the POS, and FreJun calling and Zoho CRM for the store teams.',
     ],
-    stack: ['Next.js', 'Shopify Storefront API', 'Fastify', 'MongoDB', 'Razorpay', 'GA4 / GTM', 'BigQuery', 'GCP'],
+    stack: ['Next.js 16', 'React 19', 'Shopify Storefront & Admin APIs', 'Fastify 5', 'MongoDB', 'PostgreSQL', 'Redux Toolkit', 'Razorpay', 'PhonePe', 'GA4 / GTM', 'GCP', 'Tailwind CSS'],
+    systems: [
+      {
+        name: 'Storefront · lucirajewelry.com',
+        what: 'The headless shop customers use: 71 pages for collections, products, a custom checkout, accounts, schemes, rate pages, store locator and the ring sizer.',
+        stack: 'Next.js 16, React 19, Redux Toolkit, Shopify Storefront API',
+      },
+      {
+        name: 'Shopify store',
+        what: 'The catalogue, inventory, discounts, orders and returns backbone behind the headless site; the Liquid theme ran the live store before and during the cutover.',
+        stack: 'Shopify, Liquid, metafields and metaobjects, Admin API',
+      },
+      {
+        name: 'Commerce API',
+        what: 'About 250 endpoints for cart, checkout, payments, schemes, customers, returns, recommendations, smart collection sorting, analytics and webhooks.',
+        stack: 'Fastify 5, MongoDB, scheduled jobs, webhooks',
+      },
+      {
+        name: 'Admin dashboard',
+        what: '35 screens that let marketing and operations run the site without engineering: metal rates, offers, banners, store pages, analytics and campaign tools.',
+        stack: 'Next.js 16, the Commerce API',
+      },
+      {
+        name: 'In-store POS',
+        what: 'The point of sale used in Lucira’s stores: 38 screens and 68 API routes covering sales, estimates, schemes, repairs, transfers, walk-ins, calling and jewellery insurance.',
+        stack: 'Next.js 16, MongoDB, PostgreSQL, Ornaverse, Zoho, FreJun, Olocker',
+      },
+      {
+        name: 'Workflow & inventory hub',
+        what: 'Internal tools for custom-design (CAD) tickets, workflow orders shared with the POS, store inventory and a 360° customer view.',
+        stack: 'Next.js, Prisma + PostgreSQL, Shopify API',
+      },
+    ],
+    sections: [
+      {
+        title: 'Storefront and checkout',
+        items: [
+          'Product pages read ERP-backed metafields (metal weights, diamonds, gemstones, lead time) with a size guide, social proof and “wear this with” suggestions.',
+          'Collection pages with faceted filters, sorting, an in-store pickup toggle and stock ordered by the shopper’s pincode.',
+          'A cart kept in sync both ways between Shopify and the API, merging a guest cart into the account at login, with coupons, loyalty coins, insurance, gold-coin offers and free gifts.',
+          'A custom headless checkout (cart, shipping, payment, success and failure) with PhonePe and Razorpay.',
+          'OTP login and an account area for orders, returns, store credits, schemes, rewards, referrals, wishlist and addresses.',
+          'Store locator: pincode lookup and Haversine distance rank the nearest stores within 60 km; appointments and store visits use a 30 km radius.',
+          'A ring sizer that calibrates the screen against a card or coin, then measures a ring or paper strip, with 15 tracked steps.',
+          'Self-serve returns through Shopify’s returns API, with a 15-day window and insurance lines kept non-returnable.',
+          'Lead capture: appointment booking, franchise enquiries, exhibition claims, an OTP spin wheel, scratch cards and the newsletter.',
+        ],
+      },
+      {
+        title: 'Savings scheme: Vault of Dreams',
+        intro: 'A 9+1-month plan: the customer pays nine monthly instalments and the brand adds the tenth.',
+        items: [
+          'Razorpay subscriptions with server-side signature and amount checks.',
+          'Each payment creates or finds the customer in the Ornaverse ERP, then records the scheme enrolment and a scheme receipt there.',
+          'Enrolments and payments are stored in MongoDB and synced to WebEngage for reminders.',
+          'The scheme moved from a separate subdomain onto the main domain at full parity, collapsing two codebases and hosting stacks into one.',
+        ],
+      },
+      {
+        title: 'Live metal rate pages',
+        items: [
+          'Gold, silver and platinum rate pages for 214 cities across 37 states and union territories, from one dynamic route.',
+          'Rates and city content live in Shopify metaobjects and are updated from the admin on one shared rate path.',
+          'Hourly ISR, a sitemap per metal, and gold and metal calculators on every page.',
+        ],
+      },
+      {
+        title: 'Integrations',
+        items: [
+          'Ornaverse ERP: product data, customers, scheme enrolments and receipts, invoice PDFs, and credit notes for exchange, buyback and advances.',
+          'Zoho CRM: deals, meetings and birthdays in the POS, with checkout data forwarded to the CRM; Zoho SalesIQ chat on the site.',
+          'FreJun: calls, call logs, recordings, analytics and agent tags for the store calling team, inside the POS.',
+          'WebEngage: server-side events, birthday and anniversary reminders from 30 days out, and order-status updates.',
+          'Payments: PhonePe and Razorpay for orders, Razorpay subscriptions for the scheme.',
+          'Olocker: jewellery insurance issued from the POS within 7 days of purchase, checked against the ERP invoice and protected against double cover.',
+          'Also ClickPost shipment tracking, Nector reviews and loyalty, MSG91 OTP, Convert experiments and the GA4 Data API.',
+        ],
+      },
+      {
+        title: 'Tracking and analytics',
+        items: [
+          '44 GTM/GA4 dataLayer events: page views, promotions, product impressions and views, cart, wishlist, checkout steps, purchase and payment failure, login and signup, leads, pincode, appointments, spin wheel and scratch cards, and occasion events.',
+          'UTM parameters, gclid and fbclid are kept for 30 days and sent with every order, so revenue can be tied to campaigns.',
+          'GA4 Data API reports in the admin: checkout funnel, journey analytics by channel group, and user activity.',
+          'BigQuery tables behind a Python REST API that triggers WebEngage notifications; a daily GA4 sync for the app.',
+        ],
+      },
+      {
+        title: 'Admin dashboard',
+        items: [
+          'Metal rates (24K and 22K gold, silver, platinum), product discounts, top-bar and bank offers, free-gift tiers, the gold-coin offer, scheme offers and jewellery on EMI.',
+          'Homepage content: hero and story banners, collection banners, curated looks and styled videos; store pages built from Shopify locations, and pincodes.',
+          'Analytics: journey analytics, the checkout funnel, user activity, carts, wishlists, payments and product insights.',
+          'Tools: smart collection sorting, diamond-shape and gemstone filters, Scratch Card Studio, exhibition leads and on-demand page refresh.',
+        ],
+      },
+      {
+        title: 'In-store POS',
+        items: [
+          'Catalogue, cart, checkout, invoices, orders and estimates; scheme enrolment in store.',
+          'Reservations, repairs, branch transfers, buyers and non-buyers, walk-ins, voice-of-customer, deals and reports.',
+          'Custom-design tickets shared with the workflow panel, with history and notifications; branded quote PDFs.',
+          'Jewellery insurance through Olocker, FreJun calling and Zoho CRM built into the store workflow.',
+        ],
+      },
+      {
+        title: 'SEO and performance',
+        items: [
+          'Schema for Organization, WebSite search, stores, products with offers and ratings, breadcrumbs, FAQs, collections and blog posts.',
+          '9 sitemaps (products, collections, pages, blogs, articles and one per metal), 63 legacy redirects and lowercase URL redirects.',
+          'AVIF and WebP images, compression, the React compiler, idle-time loading and cached store lookups; LCP down 55%.',
+        ],
+      },
+    ],
   },
   {
     slug: 'primestyle',

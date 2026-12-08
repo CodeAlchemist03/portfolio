@@ -21,6 +21,13 @@ export function GET() {
     lines.push('', `### ${w.name}`, `${w.kind} · ${w.year}${w.url ? ` · ${w.url}` : ''}`, '', w.summary, '');
     for (const h of w.highlights) lines.push(`- ${h}`);
     lines.push('', `Stack: ${w.stack.join(', ')}`);
+    if (w.role) lines.push('', w.role);
+    for (const sys of w.systems ?? []) lines.push(`- System: ${sys.name}: ${sys.what} (${sys.stack})`);
+    for (const sec of w.sections ?? []) {
+      lines.push('', `#### ${sec.title}`);
+      if (sec.intro) lines.push(sec.intro);
+      for (const it of sec.items) lines.push(`- ${it}`);
+    }
   }
   lines.push('', '## Experience');
   for (const r of experience) {

@@ -108,6 +108,7 @@ export default async function ProjectPage({ params }: Props) {
               {' · '}
               {p.year}
             </p>
+            {p.role && <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-gray-800">{p.role}</p>}
 
             <div className="mt-7 flex flex-wrap gap-3">
               {p.url && (
@@ -143,7 +144,7 @@ export default async function ProjectPage({ params }: Props) {
         <Reveal>
           <section className="card mt-9 p-6 md:p-9" aria-labelledby="built">
             <h2 id="built" className="font-display text-2xl font-black tracking-tight text-black">
-              What I built
+              {p.sections ? 'Highlights' : 'What I built'}
             </h2>
             <ul className="mt-5 space-y-3.5">
               {p.highlights.map((h) => (
@@ -155,6 +156,57 @@ export default async function ProjectPage({ params }: Props) {
             </ul>
           </section>
         </Reveal>
+
+        {p.systems && (
+          <section className="mt-16" aria-labelledby="systems">
+            <h2 id="systems" className="display text-center text-4xl uppercase md:text-5xl">
+              The platform
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-[15px] text-gray-700">
+              {p.systems.length} connected systems, each with its own job.
+            </p>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {p.systems.map((sys, i) => (
+                <Reveal key={sys.name} delay={(i % 3) * 0.05} className="h-full">
+                  <div className={`card card-hover ${SHADOWS[i % SHADOWS.length]} flex h-full flex-col p-5`}>
+                    <span className="tile h-10 w-10 bg-amber-50 font-display text-[15px] font-black text-amber-700" aria-hidden>
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="mt-4 font-display text-[1.1rem] leading-tight font-black tracking-tight text-black">{sys.name}</h3>
+                    <p className="mt-2 text-[13.5px] leading-relaxed text-gray-700">{sys.what}</p>
+                    <p className="mt-auto pt-4 text-[12px] font-bold text-gray-600">{sys.stack}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {p.sections && (
+          <section className="mt-16" aria-labelledby="in-detail">
+            <h2 id="in-detail" className="display text-center text-4xl uppercase md:text-5xl">
+              In detail
+            </h2>
+            <div className="mt-10 space-y-8">
+              {p.sections.map((sec, i) => (
+                <Reveal key={sec.title}>
+                  <section className={`card ${i % 2 ? '' : SHADOWS[(i + 2) % SHADOWS.length]} p-6 md:p-8`}>
+                    <h3 className="font-display text-xl font-black tracking-tight text-black md:text-2xl">{sec.title}</h3>
+                    {sec.intro && <p className="mt-2 text-[14px] text-gray-700">{sec.intro}</p>}
+                    <ul className="mt-4 space-y-3">
+                      {sec.items.map((it) => (
+                        <li key={it} className="flex gap-3 text-[14.5px] leading-relaxed text-gray-800">
+                          <CheckCircle className="mt-1 h-4 w-4 shrink-0 text-emerald-600" />
+                          <span>{it}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
 
         <Reveal>
           <section className="card sh-yellow mt-9 p-6 md:p-9" aria-labelledby="stack">
